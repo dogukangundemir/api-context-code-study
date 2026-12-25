@@ -1,0 +1,107 @@
+{
+  "seed": 0,
+  "tasks": 39,
+  "levels": {
+    "a": {
+      "mean_input_tokens": 253.51282051282053,
+      "outcomes": {
+        "correct": 2,
+        "syntax": 14,
+        "unknown endpoint": 11,
+        "parameter": 7,
+        "wrong logic": 5
+      },
+      "reached_limit": 23,
+      "cut_off": 23,
+      "cut_off_outcomes": {
+        "correct": 0,
+        "syntax": 13,
+        "unknown endpoint": 5,
+        "parameter": 1,
+        "wrong logic": 4
+      },
+      "share_correct": 0.05128205128205128,
+      "interval": [
+        0.0,
+        0.1282051282051282
+      ]
+    },
+    "b": {
+      "mean_input_tokens": 422.2564102564103,
+      "outcomes": {
+        "correct": 3,
+        "syntax": 14,
+        "unknown endpoint": 11,
+        "parameter": 4,
+        "wrong logic": 7
+      },
+      "reached_limit": 24,
+      "cut_off": 23,
+      "cut_off_outcomes": {
+        "correct": 0,
+        "syntax": 13,
+        "unknown endpoint": 3,
+        "parameter": 2,
+        "wrong logic": 5
+      },
+      "share_correct": 0.07692307692307693,
+      "interval": [
+        0.0,
+        0.1794871794871795
+      ]
+    },
+    "c": {
+      "mean_input_tokens": 1237.4102564102564,
+      "outcomes": {
+        "correct": 10,
+        "syntax": 7,
+        "unknown endpoint": 13,
+        "parameter": 2,
+        "wrong logic": 7
+      },
+      "reached_limit": 20,
+      "cut_off": 19,
+      "cut_off_outcomes": {
+        "correct": 0,
+        "syntax": 7,
+        "unknown endpoint": 6,
+        "parameter": 2,
+        "wrong logic": 4
+      },
+      "share_correct": 0.2564102564102564,
+      "interval": [
+        0.1282051282051282,
+        0.38461538461538464
+      ]
+    }
+  },
+  "paired": {
+    "a to b": {
+      "gained": 2,
+      "lost": 1,
+      "difference": 0.02564102564102564,
+      "interval": [
+        -0.05128205128205128,
+        0.1282051282051282
+      ]
+    },
+    "a to c": {
+      "gained": 8,
+      "lost": 0,
+      "difference": 0.20512820512820512,
+      "interval": [
+        0.07692307692307693,
+        0.3333333333333333
+      ]
+    },
+    "b to c": {
+      "gained": 8,
+      "lost": 1,
+      "difference": 0.1794871794871795,
+      "interval": [
+        0.05128205128205128,
+        0.3333333333333333
+      ]
+    }
+  }
+}
