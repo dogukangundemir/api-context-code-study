@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: Shipping service
+  version: 1.0.0
+  description: Stores shipments with their pickup, insurance and notes.
+paths:
+  /shipments:
+    get:
+      operationId: listShipments
+      summary: List shipments
+      parameters:
+        - {name: status, in: query, required: false, schema: {type: string, enum: [created, in_transit, cancelled]}}
+        - {name: recipient, in: query, required: false, schema: {type: string}, description: Only shipments to exactly this recipient}
+      responses:
+        "200":
+          description: A list of shipments
+          content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/Shipment"}}}}
+    post:
+      operationId: createShipment
+      summary: Create a shipment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recipient, address, weight_grams]
+              properties:
+                recipient: {type: string}
+                address: {type: string}
+                weight_grams: {type: integer}
+                service: {type: string, enum: [standard, express], default: standard}
+      responses:
+        "201": {$ref: "#/components/responses/Shipment"}
+  /shipments/{shipment_id}:
+    get:
+      operationId: getShipment
+      summary: Read one shipment
+      parameters:
+        - {name: shipment_id, in: path, required: true, schema: {type: integer}}
+      responses:
+        "200": {$ref: "#/components/responses/Shipment"}
+    patch:
+      operationId: updateShipment
+      summary: Change the recipient or address of a shipment
+      parameters:
+        - {name: shipment_id, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipient: {type: string}
+                address: {type: string}
+      responses:
+        "200": {$ref: "#/components/responses/Shipment"}
+  /shipments/{shipment_id}/cancel:
+    post:
+      operationId: cancelShipment
+      summary: Cancel a shipment
+      parameters:
+        - {name: shipment_id, in: path, required: true, schema: {type: integer}}
+      responses:
+        "200": {$ref: "#/components/responses/Shipment"}
+  /shipments/{shipment_id}/pickup:
+    put:
+      operationId: schedulePickup
+      summary: Schedule the pickup of a shipment
+      parameters:
+        - {name: shipment_id, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [pickup_date, time_window]
+              properties:
+                pickup_date: {type: string, description: Date as YYYY-MM-DD}
+                time_window: {type: string, enum: [morning, afternoon]}
+      responses:
+        "200": {$ref: "#/components/responses/Shipment"}
+  /shipments/{shipment_id}/insurance:
+    put:
+      operationId: setInsurance
+      summary: Insure a shipment
+      parameters:
+        - {name: shipment_id, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [insured_value, currency]
+              properties:
+                insured_value: {type: integer, description: Value in whole currency units}
+                currency: {type: string, enum: [EUR, USD]}
+      responses:
+        "200": {$ref: "#/components/responses/Shipment"}
+  /shipments/{shipment_id}/notes:
+    post:
+      operationId: addNote
+      summary: Add a note to a shipment
+      parameters:
+        - {name: shipment_id, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: {type: string}
+      responses:
+        "200": {$ref: "#/components/responses/Shipment"}
+components:
+  responses:
+    Shipment:
+      description: The shipment
+      content: {application/json: {schema: {$ref: "#/components/schemas/Shipment"}}}
+  schemas:
+    Shipment:
+      type: object
+      properties:
+        id: {type: integer}
+        recipient: {type: string}
+        address: {type: string}
+        weight_grams: {type: integer}
+        service: {type: string}
+        status: {type: string, enum: [created, in_transit, cancelled]}
+        notes: {type: array, items: {type: string}}
+        pickup: {type: object, description: Present once a pickup is scheduled}
+        insurance: {type: object, description: Present once the shipment is insured}

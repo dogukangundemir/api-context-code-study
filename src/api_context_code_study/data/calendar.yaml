@@ -1,0 +1,128 @@
+openapi: 3.0.3
+info:
+  title: Calendar service
+  version: 1.0.0
+  description: Stores events with their attendees and reminders.
+paths:
+  /events:
+    get:
+      operationId: listEvents
+      summary: List events
+      parameters:
+        - {name: day, in: query, required: false, schema: {type: string}, description: Only events on this day}
+        - {name: title, in: query, required: false, schema: {type: string}, description: Only events with exactly this title}
+      responses:
+        "200":
+          description: A list of events
+          content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/Event"}}}}
+    post:
+      operationId: createEvent
+      summary: Create an event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, day, start_time]
+              properties:
+                title: {type: string}
+                day: {type: string, description: Date as YYYY-MM-DD}
+                start_time: {type: string, description: Time as HH:MM}
+                duration_minutes: {type: integer, default: 60}
+      responses:
+        "201": {$ref: "#/components/responses/Event"}
+  /events/{event_id}:
+    get:
+      operationId: getEvent
+      summary: Read one event
+      parameters:
+        - {name: event_id, in: path, required: true, schema: {type: integer}}
+      responses:
+        "200": {$ref: "#/components/responses/Event"}
+    patch:
+      operationId: updateEvent
+      summary: Change fields of an event
+      parameters:
+        - {name: event_id, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: {type: string}
+                day: {type: string, description: Date as YYYY-MM-DD}
+                start_time: {type: string, description: Time as HH:MM}
+                duration_minutes: {type: integer}
+      responses:
+        "200": {$ref: "#/components/responses/Event"}
+    delete:
+      operationId: deleteEvent
+      summary: Delete an event
+      parameters:
+        - {name: event_id, in: path, required: true, schema: {type: integer}}
+      responses:
+        "200": {$ref: "#/components/responses/Event"}
+  /events/{event_id}/attendees:
+    post:
+      operationId: addAttendee
+      summary: Add an attendee to an event
+      parameters:
+        - {name: event_id, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: {type: string}
+                role: {type: string, enum: [required, optional], default: required}
+      responses:
+        "200": {$ref: "#/components/responses/Event"}
+  /events/{event_id}/attendees/{email}:
+    delete:
+      operationId: removeAttendee
+      summary: Remove an attendee from an event
+      parameters:
+        - {name: event_id, in: path, required: true, schema: {type: integer}}
+        - {name: email, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {$ref: "#/components/responses/Event"}
+  /events/{event_id}/reminder:
+    put:
+      operationId: setReminder
+      summary: Set the reminder of an event
+      parameters:
+        - {name: event_id, in: path, required: true, schema: {type: integer}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [minutes_before, channel]
+              properties:
+                minutes_before: {type: integer}
+                channel: {type: string, enum: [email, popup]}
+      responses:
+        "200": {$ref: "#/components/responses/Event"}
+components:
+  responses:
+    Event:
+      description: The event
+      content: {application/json: {schema: {$ref: "#/components/schemas/Event"}}}
+  schemas:
+    Event:
+      type: object
+      properties:
+        id: {type: integer}
+        title: {type: string}
+        day: {type: string}
+        start_time: {type: string}
+        duration_minutes: {type: integer}
+        attendees: {type: object, description: Maps an email address to a role}
+        reminder: {type: object, description: Present once a reminder is set}

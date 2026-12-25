@@ -1,0 +1,135 @@
+openapi: 3.0.3
+info:
+  title: Inventory service
+  version: 1.0.0
+  description: Stores stock items and reservations for customers.
+paths:
+  /items:
+    get:
+      operationId: listItems
+      summary: List items
+      parameters:
+        - {name: category, in: query, required: false, schema: {type: string}, description: Only items in this category}
+        - {name: name, in: query, required: false, schema: {type: string}, description: Only items with exactly this name}
+      responses:
+        "200":
+          description: A list of items
+          content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/Item"}}}}
+    post:
+      operationId: createItem
+      summary: Create an item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, name, category]
+              properties:
+                sku: {type: string, description: Unique item code}
+                name: {type: string}
+                category: {type: string}
+                quantity: {type: integer, default: 0}
+                reorder_level: {type: integer, default: 0}
+      responses:
+        "201": {$ref: "#/components/responses/Item"}
+  /items/{sku}:
+    get:
+      operationId: getItem
+      summary: Read one item
+      parameters:
+        - {name: sku, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {$ref: "#/components/responses/Item"}
+    patch:
+      operationId: updateItem
+      summary: Change fields of an item
+      parameters:
+        - {name: sku, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: {type: string}
+                category: {type: string}
+                reorder_level: {type: integer}
+      responses:
+        "200": {$ref: "#/components/responses/Item"}
+    delete:
+      operationId: deleteItem
+      summary: Delete an item
+      parameters:
+        - {name: sku, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {$ref: "#/components/responses/Item"}
+  /items/{sku}/adjustments:
+    post:
+      operationId: adjustStock
+      summary: Record a stock change of an item
+      parameters:
+        - {name: sku, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [delta, reason]
+              properties:
+                delta: {type: integer, description: "Units added, negative when units leave the stock"}
+                reason: {type: string, enum: [received, sold, damaged]}
+      responses:
+        "200": {$ref: "#/components/responses/Item"}
+  /reservations:
+    post:
+      operationId: createReservation
+      summary: Reserve units of an item for a customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, quantity, customer]
+              properties:
+                sku: {type: string}
+                quantity: {type: integer}
+                customer: {type: string}
+      responses:
+        "201": {$ref: "#/components/responses/Reservation"}
+  /reservations/{reservation_id}:
+    delete:
+      operationId: deleteReservation
+      summary: Cancel a reservation
+      parameters:
+        - {name: reservation_id, in: path, required: true, schema: {type: integer}}
+      responses:
+        "200": {$ref: "#/components/responses/Reservation"}
+components:
+  responses:
+    Item:
+      description: The item
+      content: {application/json: {schema: {$ref: "#/components/schemas/Item"}}}
+    Reservation:
+      description: The reservation
+      content: {application/json: {schema: {$ref: "#/components/schemas/Reservation"}}}
+  schemas:
+    Item:
+      type: object
+      properties:
+        sku: {type: string}
+        name: {type: string}
+        category: {type: string}
+        quantity: {type: integer}
+        reorder_level: {type: integer}
+        last_adjustment: {type: string, description: Reason of the last stock change}
+    Reservation:
+      type: object
+      properties:
+        id: {type: integer}
+        sku: {type: string}
+        quantity: {type: integer}
+        customer: {type: string}
