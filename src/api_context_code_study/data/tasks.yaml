@@ -1,0 +1,234 @@
+# Initial service states and the 40 tasks. "expect" is a merge patch written by hand:
+# it lists every change to the initial state, null removes an entry, and anything
+# not listed must stay unchanged.
+states:
+  calendar:
+    events:
+      1: {id: 1, title: Team meeting, day: "2026-03-02", start_time: "09:00", duration_minutes: 60, attendees: {ana@example.com: required}}
+      2: {id: 2, title: Budget review, day: "2026-03-03", start_time: "14:00", duration_minutes: 90, attendees: {ben@example.com: required, cara@example.com: optional}}
+      3: {id: 3, title: Dentist, day: "2026-03-03", start_time: "08:30", duration_minutes: 30, attendees: {}}
+  inventory:
+    items:
+      BOLT-10: {sku: BOLT-10, name: Steel bolt, category: fasteners, quantity: 500, reorder_level: 100}
+      GLUE-01: {sku: GLUE-01, name: Wood glue, category: adhesives, quantity: 12, reorder_level: 20}
+      SAW-03: {sku: SAW-03, name: Hand saw, category: tools, quantity: 7, reorder_level: 5}
+    reservations:
+      1: {id: 1, sku: SAW-03, quantity: 2, customer: Miller}
+  shipping:
+    shipments:
+      1: {id: 1, recipient: Lena Vogel, address: "Hafenstrasse 4, Hamburg", weight_grams: 1200, service: standard, status: created, notes: []}
+      2: {id: 2, recipient: Omar Said, address: "Ringweg 11, Vienna", weight_grams: 300, service: express, status: in_transit, notes: []}
+      3: {id: 3, recipient: Ines Costa, address: "Rua Nova 8, Porto", weight_grams: 5400, service: standard, status: created, notes: [Fragile]}
+
+tasks:
+  - id: calendar-01
+    text: Create an event titled "Design review" on 2026-03-05 at 10:00.
+    solution: |
+      client.post("/events", json={"title": "Design review", "day": "2026-03-05", "start_time": "10:00"})
+    expect: {events: {4: {id: 4, title: Design review, day: "2026-03-05", start_time: "10:00", duration_minutes: 60, attendees: {}}}}
+  - id: calendar-02
+    text: Create an event titled "Workshop" on 2026-03-06 at 13:30 that lasts 120 minutes.
+    solution: |
+      client.post("/events", json={"title": "Workshop", "day": "2026-03-06", "start_time": "13:30", "duration_minutes": 120})
+    expect: {events: {4: {id: 4, title: Workshop, day: "2026-03-06", start_time: "13:30", duration_minutes: 120, attendees: {}}}}
+  - id: calendar-03
+    text: Delete event 3.
+    solution: |
+      client.delete("/events/3")
+    expect: {events: {3: null}}
+  - id: calendar-04
+    text: Rename event 1 to "Weekly sync".
+    solution: |
+      client.patch("/events/1", json={"title": "Weekly sync"})
+    expect: {events: {1: {title: Weekly sync}}}
+  - id: calendar-05
+    text: Move event 2 to the day 2026-03-10.
+    solution: |
+      client.patch("/events/2", json={"day": "2026-03-10"})
+    expect: {events: {2: {day: "2026-03-10"}}}
+  - id: calendar-06
+    text: Change event 3 so that it starts at 11:15 and lasts 45 minutes.
+    solution: |
+      client.patch("/events/3", json={"start_time": "11:15", "duration_minutes": 45})
+    expect: {events: {3: {start_time: "11:15", duration_minutes: 45}}}
+  - id: calendar-07
+    text: Add dan@example.com as an attendee of event 1.
+    solution: |
+      client.post("/events/1/attendees", json={"email": "dan@example.com"})
+    expect: {events: {1: {attendees: {dan@example.com: required}}}}
+  - id: calendar-08
+    text: Add eva@example.com to event 2 as an optional attendee.
+    solution: |
+      client.post("/events/2/attendees", json={"email": "eva@example.com", "role": "optional"})
+    expect: {events: {2: {attendees: {eva@example.com: optional}}}}
+  - id: calendar-09
+    text: Remove the attendee ben@example.com from event 2.
+    solution: |
+      client.delete("/events/2/attendees/ben@example.com")
+    expect: {events: {2: {attendees: {ben@example.com: null}}}}
+  - id: calendar-10
+    text: Set a popup reminder 15 minutes before event 1.
+    solution: |
+      client.put("/events/1/reminder", json={"minutes_before": 15, "channel": "popup"})
+    expect: {events: {1: {reminder: {minutes_before: 15, channel: popup}}}}
+  - id: calendar-11
+    text: Set an email reminder 60 minutes before event 3.
+    solution: |
+      client.put("/events/3/reminder", json={"minutes_before": 60, "channel": "email"})
+    expect: {events: {3: {reminder: {minutes_before: 60, channel: email}}}}
+  - id: calendar-12
+    text: Find the event titled "Budget review" and delete it.
+    solution: |
+      event = client.get("/events", params={"title": "Budget review"}).json()[0]
+      client.delete(f"/events/{event['id']}")
+    expect: {events: {2: null}}
+  - id: calendar-13
+    text: Create an event titled "Lunch" on 2026-03-07 at 12:00, then add ana@example.com as an attendee of the new event.
+    solution: |
+      event = client.post("/events", json={"title": "Lunch", "day": "2026-03-07", "start_time": "12:00"}).json()
+      client.post(f"/events/{event['id']}/attendees", json={"email": "ana@example.com"})
+    expect: {events: {4: {id: 4, title: Lunch, day: "2026-03-07", start_time: "12:00", duration_minutes: 60, attendees: {ana@example.com: required}}}}
+  - id: calendar-14
+    text: Read the current duration of event 2 and make the event 30 minutes longer.
+    solution: |
+      event = client.get("/events/2").json()
+      client.patch("/events/2", json={"duration_minutes": event["duration_minutes"] + 30})
+    expect: {events: {2: {duration_minutes: 120}}}
+
+  - id: inventory-01
+    text: Create the item TAPE-02 named "Duct tape" in the category "adhesives" with a quantity of 40.
+    solution: |
+      client.post("/items", json={"sku": "TAPE-02", "name": "Duct tape", "category": "adhesives", "quantity": 40})
+    expect: {items: {TAPE-02: {sku: TAPE-02, name: Duct tape, category: adhesives, quantity: 40, reorder_level: 0}}}
+  - id: inventory-02
+    text: Create the item NUT-10 named "Steel nut" in the category "fasteners". There is no stock yet.
+    solution: |
+      client.post("/items", json={"sku": "NUT-10", "name": "Steel nut", "category": "fasteners"})
+    expect: {items: {NUT-10: {sku: NUT-10, name: Steel nut, category: fasteners, quantity: 0, reorder_level: 0}}}
+  - id: inventory-03
+    text: Delete the item SAW-03.
+    solution: |
+      client.delete("/items/SAW-03")
+    expect: {items: {SAW-03: null}}
+  - id: inventory-04
+    text: Rename the item GLUE-01 to "Strong wood glue".
+    solution: |
+      client.patch("/items/GLUE-01", json={"name": "Strong wood glue"})
+    expect: {items: {GLUE-01: {name: Strong wood glue}}}
+  - id: inventory-05
+    text: Set the reorder level of the item BOLT-10 to 250.
+    solution: |
+      client.patch("/items/BOLT-10", json={"reorder_level": 250})
+    expect: {items: {BOLT-10: {reorder_level: 250}}}
+  - id: inventory-06
+    text: Record that 30 units of the item GLUE-01 were received.
+    solution: |
+      client.post("/items/GLUE-01/adjustments", json={"delta": 30, "reason": "received"})
+    expect: {items: {GLUE-01: {quantity: 42, last_adjustment: received}}}
+  - id: inventory-07
+    text: Record that 2 units of the item SAW-03 were damaged and left the stock.
+    solution: |
+      client.post("/items/SAW-03/adjustments", json={"delta": -2, "reason": "damaged"})
+    expect: {items: {SAW-03: {quantity: 5, last_adjustment: damaged}}}
+  - id: inventory-08
+    text: Reserve 50 units of the item BOLT-10 for the customer "Novak".
+    solution: |
+      client.post("/reservations", json={"sku": "BOLT-10", "quantity": 50, "customer": "Novak"})
+    expect: {reservations: {2: {id: 2, sku: BOLT-10, quantity: 50, customer: Novak}}}
+  - id: inventory-09
+    text: Cancel reservation 1.
+    solution: |
+      client.delete("/reservations/1")
+    expect: {reservations: {1: null}}
+  - id: inventory-10
+    text: Move the item SAW-03 to the category "hand tools".
+    solution: |
+      client.patch("/items/SAW-03", json={"category": "hand tools"})
+    expect: {items: {SAW-03: {category: hand tools}}}
+  - id: inventory-11
+    text: Find the only item in the category "adhesives" and set its reorder level to 30.
+    solution: |
+      item = client.get("/items", params={"category": "adhesives"}).json()[0]
+      client.patch(f"/items/{item['sku']}", json={"reorder_level": 30})
+    expect: {items: {GLUE-01: {reorder_level: 30}}}
+  - id: inventory-12
+    text: Read the quantity of the item SAW-03 and reserve that many units of it for the customer "Fischer".
+    solution: |
+      item = client.get("/items/SAW-03").json()
+      client.post("/reservations", json={"sku": "SAW-03", "quantity": item["quantity"], "customer": "Fischer"})
+    expect: {reservations: {2: {id: 2, sku: SAW-03, quantity: 7, customer: Fischer}}}
+  - id: inventory-13
+    text: Create the item DRILL-01 named "Drill bit" in the category "tools" without stock, then record that 25 units of it were received.
+    solution: |
+      client.post("/items", json={"sku": "DRILL-01", "name": "Drill bit", "category": "tools"})
+      client.post("/items/DRILL-01/adjustments", json={"delta": 25, "reason": "received"})
+    expect: {items: {DRILL-01: {sku: DRILL-01, name: Drill bit, category: tools, quantity: 25, reorder_level: 0, last_adjustment: received}}}
+
+  - id: shipping-01
+    text: Create a shipment to the recipient "Paul Klein" at the address "Marktplatz 2, Bonn" with a weight of 800 grams.
+    solution: |
+      client.post("/shipments", json={"recipient": "Paul Klein", "address": "Marktplatz 2, Bonn", "weight_grams": 800})
+    expect: {shipments: {4: {id: 4, recipient: Paul Klein, address: "Marktplatz 2, Bonn", weight_grams: 800, service: standard, status: created, notes: []}}}
+  - id: shipping-02
+    text: Create an express shipment to the recipient "Mia Roth" at the address "Seestrasse 9, Zurich" with a weight of 2 kilograms.
+    solution: |
+      client.post("/shipments", json={"recipient": "Mia Roth", "address": "Seestrasse 9, Zurich", "weight_grams": 2000, "service": "express"})
+    expect: {shipments: {4: {id: 4, recipient: Mia Roth, address: "Seestrasse 9, Zurich", weight_grams: 2000, service: express, status: created, notes: []}}}
+  - id: shipping-03
+    text: Cancel shipment 1.
+    solution: |
+      client.post("/shipments/1/cancel")
+    expect: {shipments: {1: {status: cancelled}}}
+  - id: shipping-04
+    text: Change the recipient of shipment 3 to "Rui Costa".
+    solution: |
+      client.patch("/shipments/3", json={"recipient": "Rui Costa"})
+    expect: {shipments: {3: {recipient: Rui Costa}}}
+  - id: shipping-05
+    text: Correct the address of shipment 1 to "Hafenstrasse 14, Hamburg".
+    solution: |
+      client.patch("/shipments/1", json={"address": "Hafenstrasse 14, Hamburg"})
+    expect: {shipments: {1: {address: "Hafenstrasse 14, Hamburg"}}}
+  - id: shipping-06
+    text: Schedule the pickup of shipment 1 on 2026-04-02 in the morning.
+    solution: |
+      client.put("/shipments/1/pickup", json={"pickup_date": "2026-04-02", "time_window": "morning"})
+    expect: {shipments: {1: {pickup: {pickup_date: "2026-04-02", time_window: morning}}}}
+  - id: shipping-07
+    text: Schedule the pickup of shipment 3 on 2026-04-03 in the afternoon.
+    solution: |
+      client.put("/shipments/3/pickup", json={"pickup_date": "2026-04-03", "time_window": "afternoon"})
+    expect: {shipments: {3: {pickup: {pickup_date: "2026-04-03", time_window: afternoon}}}}
+  - id: shipping-08
+    text: Insure shipment 3 for 250 EUR.
+    solution: |
+      client.put("/shipments/3/insurance", json={"insured_value": 250, "currency": "EUR"})
+    expect: {shipments: {3: {insurance: {insured_value: 250, currency: EUR}}}}
+  - id: shipping-09
+    text: Insure shipment 2 for 1000 USD.
+    solution: |
+      client.put("/shipments/2/insurance", json={"insured_value": 1000, "currency": "USD"})
+    expect: {shipments: {2: {insurance: {insured_value: 1000, currency: USD}}}}
+  - id: shipping-10
+    text: Add the note "Leave at reception" to shipment 2.
+    solution: |
+      client.post("/shipments/2/notes", json={"text": "Leave at reception"})
+    expect: {shipments: {2: {notes: [Leave at reception]}}}
+  - id: shipping-11
+    text: Find the shipment to the recipient "Ines Costa" and cancel it.
+    solution: |
+      shipment = client.get("/shipments", params={"recipient": "Ines Costa"}).json()[0]
+      client.post(f"/shipments/{shipment['id']}/cancel")
+    expect: {shipments: {3: {status: cancelled}}}
+  - id: shipping-12
+    text: Create an express shipment to the recipient "Tom Berg" at the address "Kirchweg 5, Graz" with a weight of 450 grams, then add the note "Call before delivery" to it.
+    solution: |
+      shipment = client.post("/shipments", json={"recipient": "Tom Berg", "address": "Kirchweg 5, Graz", "weight_grams": 450, "service": "express"}).json()
+      client.post(f"/shipments/{shipment['id']}/notes", json={"text": "Call before delivery"})
+    expect: {shipments: {4: {id: 4, recipient: Tom Berg, address: "Kirchweg 5, Graz", weight_grams: 450, service: express, status: created, notes: [Call before delivery]}}}
+  - id: shipping-13
+    text: Read shipment 2 and create a standard shipment to the same recipient and address with a weight of 100 grams.
+    solution: |
+      first = client.get("/shipments/2").json()
+      client.post("/shipments", json={"recipient": first["recipient"], "address": first["address"], "weight_grams": 100})
+    expect: {shipments: {4: {id: 4, recipient: Omar Said, address: "Ringweg 11, Vienna", weight_grams: 100, service: standard, status: created, notes: []}}}
