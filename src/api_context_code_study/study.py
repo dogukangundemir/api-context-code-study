@@ -11,7 +11,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, DynamicCache
 from .evaluation import FAILURES
 from .services import LEVELS
 
-TOKEN_LIMIT = 120
+TOKEN_LIMIT = 400
 SPLIT = "\n\nTask: "
 PROMPT = """Description of the web service:
 {description}

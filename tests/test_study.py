@@ -48,7 +48,7 @@ def test_all_references_pass_and_the_empty_solution_never_does() -> None:
 @pytest.mark.parametrize(
     ("line", "outcome"),
     [
-        ("client.delete('/events/3'", "syntax"),
+        ("client.delete('/events/3'", "no function"),
         ("client.delete('/event/3')", "unknown endpoint"),
         ("client.delete_event(3)", "unknown endpoint"),
         ("path = '/event/3'; client.delete(path)", "unknown endpoint"),
@@ -85,7 +85,7 @@ def test_statistics_agree_with_values_worked_out_by_hand() -> None:
     assert bootstrap_interval(values, 0) == bootstrap_interval(values, 0)
     assert bootstrap_interval(values, 0) == pytest.approx([0.25 - margin, 0.25 + margin], abs=0.006)
     outcomes = {
-        "a": ["correct", "syntax", "syntax", "parameter"],
+        "a": ["correct", "no function", "no function", "parameter"],
         "b": ["wrong logic", "correct", "correct", "correct"],
         "c": ["correct"] * 4,
     }
@@ -100,8 +100,19 @@ def test_statistics_agree_with_values_worked_out_by_hand() -> None:
     records[2] |= {"answer": "def solve(client:"}
     summary = summarise(records, seed=0)
     first = summary["levels"]["a"]
-    assert first["outcomes"]["syntax"] == 2
+    assert first["outcomes"]["no function"] == 2
     assert (first["reached_limit"], first["cut_off"]) == (2, 1)
-    assert first["cut_off_outcomes"]["syntax"] == 1
+    assert first["cut_off_outcomes"]["no function"] == 1
     change = summary["paired"]["a to b"]
     assert (change["gained"], change["lost"], change["difference"]) == (3, 1, 0.5)
+
+
+def test_code_outside_solve_is_ignored() -> None:
+    task = TASKS["calendar-03"]
+    assert score("import requests\n" + solve("client.delete('/events/3')"), task) == "correct"
+    assert score(solve("import requests; client.delete('/events/3')"), task) == "wrong logic"
+
+
+def test_another_function_name_is_no_function() -> None:
+    answer = "def cancel(client):\n    client.delete('/events/3')"
+    assert score(answer, TASKS["calendar-03"]) == "no function"

@@ -18,7 +18,7 @@ from api_context_code_study.study import Generator, summarise
 ROOT = Path(__file__).parent
 MODEL = ROOT / "assets" / "Qwen--Qwen2.5-Coder-0.5B-Instruct"
 RESULTS = ROOT / "results"
-TIME_BUDGET = 600.0
+TIME_BUDGET = 3600.0
 
 
 def draw(summary: dict[str, Any], path: Path) -> None:

@@ -15,7 +15,7 @@ import yaml
 
 from .services import DATA, MockClient, Service, load_service
 
-FAILURES = ("syntax", "unknown endpoint", "parameter", "wrong logic")
+FAILURES = ("no function", "unknown endpoint", "parameter", "wrong logic")
 HTTP_METHODS = {"get", "post", "put", "patch", "delete"}
 SAFE_METHODS = {"json", "raise_for_status", "get", "items", "keys", "values", "append", "format"}
 SAFE_NAMES = (
@@ -145,7 +145,7 @@ def score(answer: str, task: Task, time_limit: float = 10.0) -> str:
     """Return "correct" or exactly one failure type."""
     function = find_function(answer)
     if function is None:
-        return "syntax"
+        return "no function"
     if failure := static_check(function, load_service(task.service)):
         return failure
     result = execute(function, task, time_limit)

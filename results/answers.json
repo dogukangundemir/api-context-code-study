@@ -3,9 +3,9 @@
     "task": "calendar-01",
     "level": "a",
     "input_tokens": 264,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Design review\" on 2026-03-05 at 10:00\n    params = {\n        \"title\": \"Design review\",\n        \"start_time\": \"2026-03-05T10:00:00Z\",\n        \"end_time\": \"2026-03-05T11:00:00Z\",\n        \"location\": \"Conference Room 101\",\n        \""
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Design review\" on 2026-03-05 at 10:00\n    params = {\n        \"title\": \"Design review\",\n        \"start_time\": \"2026-03-05T10:00:00Z\",\n        \"end_time\": \"2026-03-05T11:00:00Z\",\n        \"location\": \"Conference Room 101\",\n        \"attendees\": [\"Alice\", \"Bob\"]\n    }\n    json = {\n        \"title\": \"Design review\",\n        \"start_time\": \"2026-03-05T10:00:00Z\",\n        \"end_time\": \"2026-03-05T11:00:00Z\",\n        \"location\": \"Conference Room 101\",\n        \"attendees\": [\"Alice\", \"Bob\"]\n    }\n    response = client.post(\"/events\", params=params, json=json)\n    return response.json()\n```"
   },
   {
     "task": "calendar-02",
@@ -27,33 +27,33 @@
     "task": "calendar-04",
     "level": "a",
     "input_tokens": 245,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event update\n    url = \"https://example.com/events/1\"\n    \n    # Define the parameters for the update\n    params = {\n        \"event_name\": \"Weekly sync\"\n    }\n    \n    # Define the JSON payload for the update\n    json = {\n        \"event_name\": \"Weekly sync\"\n    }\n    \n    # Send the POST request to update the event\n    response = client.post(url, params=params, json=json)\n    \n    # Check if the request was successful\n    if"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event update\n    url = \"https://example.com/events/1\"\n    \n    # Define the parameters for the update\n    params = {\n        \"event_name\": \"Weekly sync\"\n    }\n    \n    # Define the JSON payload for the update\n    json = {\n        \"event_name\": \"Weekly sync\"\n    }\n    \n    # Send the POST request to update the event\n    response = client.post(url, params=params, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the updated event details\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to update event: {response.status_code}\"\n```"
   },
   {
     "task": "calendar-05",
     "level": "a",
     "input_tokens": 255,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event to be moved\n    url = \"https://example.com/events/2\"\n    \n    # Define the new date for the event\n    new_date = \"2026-03-10\"\n    \n    # Define the headers for the request\n    headers = {\n        \"Content-Type\": \"application/json\"\n    }\n    \n    # Define the payload for the request\n    payload = {\n        \"date\": new_date\n    }\n    \n    # Send the POST request to move the event"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event to be moved\n    url = \"https://example.com/events/2\"\n    \n    # Define the new date for the event\n    new_date = \"2026-03-10\"\n    \n    # Define the headers for the request\n    headers = {\n        \"Content-Type\": \"application/json\"\n    }\n    \n    # Define the payload for the request\n    payload = {\n        \"date\": new_date\n    }\n    \n    # Send the POST request to move the event\n    response = requests.post(url, headers=headers, json=payload)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the response body\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to move event 2 to {new_date}. Status code: {response.status_code}\"\n```"
   },
   {
     "task": "calendar-06",
     "level": "a",
     "input_tokens": 258,
-    "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://example.com/events/3\"\n    \n    # Define the parameters for the request\n    params = {\n        \"start_time\": \"11:15\",\n        \"duration\": \"45\"\n    }\n    \n    # Define the JSON body for the request\n    json = {\n        \"start_time\": \"11:15\",\n        \"duration\": \"45\"\n    }\n    \n    # Send a POST request to change the event\n    response = client"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://example.com/events/3\"\n    \n    # Define the parameters for the request\n    params = {\n        \"start_time\": \"11:15\",\n        \"duration\": \"45\"\n    }\n    \n    # Define the JSON body for the request\n    json = {\n        \"start_time\": \"11:15\",\n        \"duration\": \"45\"\n    }\n    \n    # Send a POST request to change the event\n    response = client.post(url, params=params, json=json)\n    \n    # Return the response\n    return response.json()\n```"
   },
   {
     "task": "calendar-07",
     "level": "a",
     "input_tokens": 248,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the POST request\n    url = \"https://example.com/events/1/attendees\"\n    \n    # Define the parameters for the POST request\n    params = {\n        \"email\": \"dan@example.com\"\n    }\n    \n    # Define the JSON body for the POST request\n    json = {\n        \"email\": \"dan@example.com\"\n    }\n    \n    # Send the POST request\n    response = client.post(url, params=params, json=json)\n    \n    # Return the JSON response\n    return response"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the POST request\n    url = \"https://example.com/events/1/attendees\"\n    \n    # Define the parameters for the POST request\n    params = {\n        \"email\": \"dan@example.com\"\n    }\n    \n    # Define the JSON body for the POST request\n    json = {\n        \"email\": \"dan@example.com\"\n    }\n    \n    # Send the POST request\n    response = client.post(url, params=params, json=json)\n    \n    # Return the JSON response\n    return response.json()\n```"
   },
   {
     "task": "calendar-08",
@@ -76,40 +76,40 @@
     "level": "a",
     "input_tokens": 249,
     "reached_limit": true,
-    "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://example.com/events/1\"\n    \n    # Define the parameters for the request\n    params = {\n        \"event_id\": \"1\",\n        \"reminder\": \"15m\"\n    }\n    \n    # Define the JSON body for the request\n    json = {\n        \"event_id\": \"1\",\n        \"reminder\": \"15m\"\n    }\n    \n    # Send a GET request to retrieve the event\n    response = client.get(url, params=params)\n"
+    "outcome": "no function",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://example.com/events/1\"\n    \n    # Define the parameters for the request\n    params = {\n        \"event_id\": \"1\",\n        \"reminder\": \"15m\"\n    }\n    \n    # Define the JSON body for the request\n    json = {\n        \"event_id\": \"1\",\n        \"reminder\": \"15m\"\n    }\n    \n    # Send a GET request to retrieve the event\n    response = client.get(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        event = response.json()\n        print(\"Event retrieved successfully:\", event)\n    else:\n        print(\"Failed to retrieve event:\", response.status_code)\n    \n    # Send a POST request to create a new event\n    response = client.post(url, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Decode the JSON response\n        event = response.json()\n        print(\"Event created successfully:\", event)\n    else:\n        print(\"Failed to create event:\", response.status_code)\n    \n    # Send a GET request to retrieve the updated event\n    response = client.get(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        event = response.json()\n        print(\"Updated event retrieved successfully:\", event)\n    else:\n        print(\"Failed to retrieve updated event:\", response.status_code)\n    \n    # Send a DELETE request to delete the event\n    response = client.delete(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 204:\n        print(\"Event deleted successfully.\")\n    else:\n        print(\"Failed to"
   },
   {
     "task": "calendar-11",
     "level": "a",
     "input_tokens": 249,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event reminder\n    url = \"https://example.com/events/3/reminder\"\n    \n    # Define the parameters for the request\n    params = {\n        \"email\": \"user@example.com\",\n        \"minutes\": 60\n    }\n    \n    # Send the POST request to set the reminder\n    response = client.post(url, json=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response\n        return response"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event reminder\n    url = \"https://example.com/events/3/reminder\"\n    \n    # Define the parameters for the request\n    params = {\n        \"email\": \"user@example.com\",\n        \"minutes\": 60\n    }\n    \n    # Send the POST request to set the reminder\n    response = client.post(url, json=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to set reminder: {response.status_code} - {response.text}\"\n```"
   },
   {
     "task": "calendar-12",
     "level": "a",
     "input_tokens": 248,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event deletion\n    url = \"https://example.com/events/1\"\n    \n    # Define the parameters for the DELETE request\n    params = {\n        \"event_id\": \"1\"\n    }\n    \n    # Send the DELETE request\n    response = client.delete(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 204:\n        print(\"Event deleted successfully.\")\n    else:\n        print(f\"Failed to delete event. Status code: {response"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event deletion\n    url = \"https://example.com/events/1\"\n    \n    # Define the parameters for the DELETE request\n    params = {\n        \"event_id\": \"1\"\n    }\n    \n    # Send the DELETE request\n    response = client.delete(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 204:\n        print(\"Event deleted successfully.\")\n    else:\n        print(f\"Failed to delete event. Status code: {response.status_code}\")\n```"
   },
   {
     "task": "calendar-13",
     "level": "a",
     "input_tokens": 277,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Lunch\" on 2026-03-07 at 12:00\n    response = client.post('/events', json={'title': 'Lunch', 'date': '2026-03-07', 'time': '12:00'})\n    assert response.status_code == 201, \"Failed to create event\"\n\n    # Add ana@example.com as an attendee of the new event\n    response = client.post('/events/"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Lunch\" on 2026-03-07 at 12:00\n    response = client.post('/events', json={'title': 'Lunch', 'date': '2026-03-07', 'time': '12:00'})\n    assert response.status_code == 201, \"Failed to create event\"\n\n    # Add ana@example.com as an attendee of the new event\n    response = client.post('/events/attendees', json={'email': 'ana@example.com'})\n    assert response.status_code == 201, \"Failed to add attendee\"\n\n    return response.json()\n```"
   },
   {
     "task": "calendar-14",
     "level": "a",
     "input_tokens": 254,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get the current duration of event 2\n    response = client.get('/events/2', params={'duration': 30})\n    duration = response.json().get('duration', 0)\n    \n    # Create a new event with a longer duration\n    new_event = {\n        'id': 'event_30',\n        'name': 'Longer Event',\n        'duration': duration + 30,\n        'attendees': []\n    }\n    \n    # Post the new event\n    response = client.post('/"
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get the current duration of event 2\n    response = client.get('/events/2', params={'duration': 30})\n    duration = response.json().get('duration', 0)\n    \n    # Create a new event with a longer duration\n    new_event = {\n        'id': 'event_30',\n        'name': 'Longer Event',\n        'duration': duration + 30,\n        'attendees': []\n    }\n    \n    # Post the new event\n    response = client.post('/events', json=new_event)\n    print(response.json())\n```\n\nThis function first retrieves the current duration of event 2 from the server. It then creates a new event with a duration of 30 minutes longer and posts it to the server. The response from the server is then printed."
   },
   {
     "task": "inventory-01",
@@ -155,17 +155,17 @@
     "task": "inventory-06",
     "level": "a",
     "input_tokens": 241,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the POST request\n    url = \"https://example.com/items\"\n    \n    # Define the parameters for the POST request\n    params = {\n        \"sku\": \"GLUE-01\",\n        \"quantity\": 30\n    }\n    \n    # Define the JSON payload for the POST request\n    json = {\n        \"quantity\": 30\n    }\n    \n    # Send the POST request\n    response = requests.post(url, params=params, json=json)\n    \n    # Check if the request"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the POST request\n    url = \"https://example.com/items\"\n    \n    # Define the parameters for the POST request\n    params = {\n        \"sku\": \"GLUE-01\",\n        \"quantity\": 30\n    }\n    \n    # Define the JSON payload for the POST request\n    json = {\n        \"quantity\": 30\n    }\n    \n    # Send the POST request\n    response = requests.post(url, params=params, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to create item: {response.status_code} - {response.text}\"\n```"
   },
   {
     "task": "inventory-07",
     "level": "a",
     "input_tokens": 244,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the item with SKU SAW-03\n    url = \"https://example.com/items/SAW-03\"\n    \n    # Define the parameters for the request\n    params = {\n        \"sku\": \"SAW-03\",\n        \"quantity\": 2\n    }\n    \n    # Define the JSON payload for the request\n    json = {\n        \"quantity\": 2\n    }\n    \n    # Send a POST request to update the stock\n    response = client.post(url, params=params"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the item with SKU SAW-03\n    url = \"https://example.com/items/SAW-03\"\n    \n    # Define the parameters for the request\n    params = {\n        \"sku\": \"SAW-03\",\n        \"quantity\": 2\n    }\n    \n    # Define the JSON payload for the request\n    json = {\n        \"quantity\": 2\n    }\n    \n    # Send a POST request to update the stock\n    response = client.post(url, params=params, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to update stock: {response.status_code}\"\n```"
   },
   {
     "task": "inventory-08",
@@ -180,7 +180,7 @@
     "level": "a",
     "input_tokens": 229,
     "reached_limit": false,
-    "outcome": "syntax",
+    "outcome": "no function",
     "answer": "```python\nimport requests\n\ndef cancel_reservation(client, reservation_id):\n    url = f\"/reservations/{reservation_id}\"\n    response = client.delete(url)\n    return response.json()\n```"
   },
   {
@@ -188,8 +188,8 @@
     "level": "a",
     "input_tokens": 239,
     "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the item\n    url = \"https://api.example.com/items/SAW-03\"\n    \n    # Define the parameters for the request\n    params = {\n        \"category\": \"hand tools\"\n    }\n    \n    # Define the JSON body for the request\n    json = {\n        \"sku\": \"SAW-03\",\n        \"name\": \"Saw\",\n        \"description\": \"A versatile hand tool\",\n        \"price\": 15.99,\n        \"stock\": 1"
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the item\n    url = \"https://api.example.com/items/SAW-03\"\n    \n    # Define the parameters for the request\n    params = {\n        \"category\": \"hand tools\"\n    }\n    \n    # Define the JSON body for the request\n    json = {\n        \"sku\": \"SAW-03\",\n        \"name\": \"Saw\",\n        \"description\": \"A versatile hand tool\",\n        \"price\": 15.99,\n        \"stock\": 100\n    }\n    \n    # Send a GET request to retrieve the item\n    response = client.get(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        item = response.json()\n        print(f\"Item retrieved successfully: {item}\")\n    else:\n        print(f\"Failed to retrieve item. Status code: {response.status_code}\")\n    \n    # Send a POST request to create the item\n    response = client.post(url, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        print(\"Item created successfully.\")\n    else:\n        print(f\"Failed to create item. Status code: {response.status_code}\")\n    \n    # Send a GET request to retrieve the item after creation\n    response = client.get(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        item = response.json()\n        print(f\"Item retrieved after creation: {item}\")\n    else:\n        print(f\"Failed to retrieve item after creation. Status code: {response.status_code}\")\n    \n    # Send a PATCH request to change the fields of the item\n    response = client.patch(url, json=json)\n    \n"
   },
   {
     "task": "inventory-11",
@@ -203,17 +203,17 @@
     "task": "inventory-12",
     "level": "a",
     "input_tokens": 249,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "parameter",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path and query parameters\n    path = \"/items/SAW-03\"\n    params = {\"customer\": \"Fischer\"}\n    \n    # Send a GET request to retrieve the item details\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Extract the quantity from the response\n        quantity = response.json().get(\"quantity\")\n        print(f\"Quantity of item SAW-03: {quantity}\")\n        \n"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path and query parameters\n    path = \"/items/SAW-03\"\n    params = {\"customer\": \"Fischer\"}\n    \n    # Send a GET request to retrieve the item details\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Extract the quantity from the response\n        quantity = response.json().get(\"quantity\")\n        print(f\"Quantity of item SAW-03: {quantity}\")\n        \n        # Send a POST request to reserve units\n        reservation_id = client.post(\"/reservations\", json={\"item\": \"SAW-03\", \"quantity\": 10})\n        print(f\"Reservation ID: {reservation_id}\")\n    else:\n        print(f\"Failed to retrieve item details. Status code: {response.status_code}\")\n```"
   },
   {
     "task": "inventory-13",
     "level": "a",
     "input_tokens": 259,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an item\n    response = client.post('/items', json={'name': 'Drill bit', 'category': 'tools', 'stock': 0})\n    assert response.status_code == 201, f\"Failed to create item: {response.json()}\"\n    \n    # Record a stock change\n    response = client.post('/items/Drill bit/adjustments', json={'units': 25})\n    assert response.status_code == 201, f\"Failed to record stock change: {response"
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an item\n    response = client.post('/items', json={'name': 'Drill bit', 'category': 'tools', 'stock': 0})\n    assert response.status_code == 201, f\"Failed to create item: {response.json()}\"\n    \n    # Record a stock change\n    response = client.post('/items/Drill bit/adjustments', json={'units': 25})\n    assert response.status_code == 201, f\"Failed to record stock change: {response.json()}\"\n    \n    return response.json()\n```"
   },
   {
     "task": "shipping-01",
@@ -243,65 +243,65 @@
     "task": "shipping-04",
     "level": "a",
     "input_tokens": 256,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment with ID 3\n    url = \"https://example.com/shipments/3\"\n    \n    # Define the payload for the PUT request\n    payload = {\n        \"recipient\": \"Rui Costa\"\n    }\n    \n    # Send the PUT request\n    response = client.put(url, json=payload)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response\n        return response.json()\n    else:\n        #"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment with ID 3\n    url = \"https://example.com/shipments/3\"\n    \n    # Define the payload for the PUT request\n    payload = {\n        \"recipient\": \"Rui Costa\"\n    }\n    \n    # Send the PUT request\n    response = client.put(url, json=payload)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to update shipment: {response.status_code}\"\n```"
   },
   {
     "task": "shipping-05",
     "level": "a",
     "input_tokens": 262,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/1\"\n    \n    # Define the parameters for the shipment\n    params = {\n        \"recipient\": \"Hafenstrasse 14, Hamburg\"\n    }\n    \n    # Define the JSON body for the shipment\n    json = {\n        \"status\": \"pending\",\n        \"pickup_date\": \"2023-04-15\"\n    }\n    \n    # Send a GET request to retrieve the shipment\n    response = client.get(path, params"
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/1\"\n    \n    # Define the parameters for the shipment\n    params = {\n        \"recipient\": \"Hafenstrasse 14, Hamburg\"\n    }\n    \n    # Define the JSON body for the shipment\n    json = {\n        \"status\": \"pending\",\n        \"pickup_date\": \"2023-04-15\"\n    }\n    \n    # Send a GET request to retrieve the shipment\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        shipment = response.json()\n        print(\"Shipment retrieved successfully:\", shipment)\n    else:\n        print(\"Failed to retrieve shipment:\", response.status_code)\n```"
   },
   {
     "task": "shipping-06",
     "level": "a",
     "input_tokens": 266,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path and query parameters\n    path = \"/shipments/1\"\n    params = {\n        \"pickup_time\": \"2026-04-02T12:00:00Z\"\n    }\n    \n    # Send a POST request to schedule the pickup\n    response = client.post(path, json=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the response body\n        return response.json()\n    else:\n       "
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path and query parameters\n    path = \"/shipments/1\"\n    params = {\n        \"pickup_time\": \"2026-04-02T12:00:00Z\"\n    }\n    \n    # Send a POST request to schedule the pickup\n    response = client.post(path, json=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the response body\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to schedule pickup: {response.status_code} - {response.text}\"\n```"
   },
   {
     "task": "shipping-07",
     "level": "a",
     "input_tokens": 266,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment pickup endpoint\n    url = \"https://example.com/shipments/3/pickup\"\n    \n    # Define the query parameters for the pickup request\n    params = {\n        \"pickup_time\": \"2026-04-03T14:00:00Z\"\n    }\n    \n    # Define the JSON body for the pickup request\n    json = {\n        \"shipment_id\": 3,\n        \"pickup_time\": \"2026-04"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment pickup endpoint\n    url = \"https://example.com/shipments/3/pickup\"\n    \n    # Define the query parameters for the pickup request\n    params = {\n        \"pickup_time\": \"2026-04-03T14:00:00Z\"\n    }\n    \n    # Define the JSON body for the pickup request\n    json = {\n        \"shipment_id\": 3,\n        \"pickup_time\": \"2026-04-03T14:00:00Z\"\n    }\n    \n    # Send the POST request to schedule the pickup\n    response = client.post(url, params=params, json=json)\n    \n    # Return the JSON response from the server\n    return response.json()\n```"
   },
   {
     "task": "shipping-08",
     "level": "a",
     "input_tokens": 255,
-    "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment\n    url = \"https://example.com/shipments/3\"\n    \n    # Define the parameters for the shipment\n    params = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St, Anytown, USA\",\n        \"amount\": 250\n    }\n    \n    # Define the JSON body for the shipment\n    json = {\n        \"status\": \"pending\",\n        \"notes\": \"Insured for 250 EUR\"\n    }\n"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment\n    url = \"https://example.com/shipments/3\"\n    \n    # Define the parameters for the shipment\n    params = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St, Anytown, USA\",\n        \"amount\": 250\n    }\n    \n    # Define the JSON body for the shipment\n    json = {\n        \"status\": \"pending\",\n        \"notes\": \"Insured for 250 EUR\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(url, params=params, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to create shipment: {response.status_code}\"\n\n# Example usage\nsolve(client)\n```"
   },
   {
     "task": "shipping-09",
     "level": "a",
     "input_tokens": 256,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment\n    url = \"https://example.com/shipments/2\"\n    \n    # Define the payload for the shipment\n    payload = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St, Anytown, USA\",\n        \"amount\": 1000\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(url, json=payload)\n    \n    # Check if the request was successful\n    if response.status"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment\n    url = \"https://example.com/shipments/2\"\n    \n    # Define the payload for the shipment\n    payload = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St, Anytown, USA\",\n        \"amount\": 1000\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(url, json=payload)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to create shipment: {response.status_code}\"\n\n# Example usage\nclient = requests.Session()\nresult = solve(client)\nprint(result)\n```"
   },
   {
     "task": "shipping-10",
     "level": "a",
     "input_tokens": 256,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/2\"\n    \n    # Define the request parameters\n    params = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St, Anytown, USA\"\n    }\n    \n    # Define the request body\n    json = {\n        \"note\": \"Leave at reception\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(path, params=params, json=json)\n    \n    # Check if the"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/2\"\n    \n    # Define the request parameters\n    params = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St, Anytown, USA\"\n    }\n    \n    # Define the request body\n    json = {\n        \"note\": \"Leave at reception\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(path, params=params, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the response body\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to create shipment: {response.status_code} - {response.text}\"\n```"
   },
   {
     "task": "shipping-11",
     "level": "a",
     "input_tokens": 258,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment to be canceled\n    url = \"https://example.com/shipments/123\"\n    \n    # Define the query parameters for the shipment to be canceled\n    params = {\n        \"recipient\": \"Ines Costa\"\n    }\n    \n    # Define the JSON body for the shipment to be canceled\n    json = {\n        \"status\": \"cancelled\"\n    }\n    \n    # Send a POST request to cancel the shipment\n    response = client.post(url, params=params, json=json)\n    \n"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment to be canceled\n    url = \"https://example.com/shipments/123\"\n    \n    # Define the query parameters for the shipment to be canceled\n    params = {\n        \"recipient\": \"Ines Costa\"\n    }\n    \n    # Define the JSON body for the shipment to be canceled\n    json = {\n        \"status\": \"cancelled\"\n    }\n    \n    # Send a POST request to cancel the shipment\n    response = client.post(url, params=params, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response from the server\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to cancel shipment: {response.status_code}\"\n\n# Example usage\nclient = requests.Session()\nresult = solve(client)\nprint(result)\n```"
   },
   {
     "task": "shipping-12",
@@ -312,20 +312,28 @@
     "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create a shipment to the recipient \"Tom Berg\" at the address \"Kirchweg 5, Graz\" with a weight of 450 grams\n    shipment_data = {\n        \"recipient\": \"Tom Berg\",\n        \"address\": \"Kirchweg 5, Graz\",\n        \"weight\": 450\n    }\n    response = client.post(\"/shipments\", json=shipment_data)\n    return response.json()\n```"
   },
   {
+    "task": "shipping-13",
+    "level": "a",
+    "input_tokens": 268,
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Read shipment 2\n    response = client.get('/shipments/2')\n    shipment = response.json()\n    \n    # Create a standard shipment\n    shipment_data = {\n        'recipient': 'John Doe',\n        'address': '123 Main St',\n        'weight': 100\n    }\n    response = client.post('/shipments', json=shipment_data)\n    shipment = response.json()\n    \n    return shipment\n```"
+  },
+  {
     "task": "calendar-01",
     "level": "b",
     "input_tokens": 443,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "parameter",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    params = {\n        \"day\": \"2026-03-05\",\n        \"title\": \"Design review\",\n        \"start_time\": \"10:00\"\n    }\n    json = {\n        \"title\": \"Design review\",\n        \"day\": \"2026-03-05\",\n        \"start_time\": \"10:00\",\n        \"duration_minutes\": 60\n    }\n    response = client.post(\"/events\", params=params, json=json)\n    return response"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    params = {\n        \"day\": \"2026-03-05\",\n        \"title\": \"Design review\",\n        \"start_time\": \"10:00\"\n    }\n    json = {\n        \"title\": \"Design review\",\n        \"day\": \"2026-03-05\",\n        \"start_time\": \"10:00\",\n        \"duration_minutes\": 60\n    }\n    response = client.post(\"/events\", params=params, json=json)\n    return response.json()\n```"
   },
   {
     "task": "calendar-02",
     "level": "b",
     "input_tokens": 450,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Workshop\" on 2026-03-06 at 13:30 that lasts 120 minutes\n    params = {\n        \"title\": \"Workshop\",\n        \"day\": \"2026-03-06\",\n        \"start_time\": \"13:30\",\n        \"duration_minutes\": 120\n    }\n    json = {\n        \"title\": \"Workshop\",\n        \"day\": \"2026"
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Workshop\" on 2026-03-06 at 13:30 that lasts 120 minutes\n    params = {\n        \"title\": \"Workshop\",\n        \"day\": \"2026-03-06\",\n        \"start_time\": \"13:30\",\n        \"duration_minutes\": 120\n    }\n    json = {\n        \"title\": \"Workshop\",\n        \"day\": \"2026-03-06\",\n        \"start_time\": \"13:30\",\n        \"duration_minutes\": 120\n    }\n    response = client.post(\"/events\", params=params, json=json)\n    return response.json()\n```"
   },
   {
     "task": "calendar-03",
@@ -339,33 +347,33 @@
     "task": "calendar-04",
     "level": "b",
     "input_tokens": 424,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event update\n    url = \"https://example.com/events/1\"\n    \n    # Define the query parameters for the event update\n    params = {\n        \"day\": \"Monday\",\n        \"title\": \"Weekly sync\"\n    }\n    \n    # Define the JSON body for the event update\n    json = {\n        \"title\": \"Weekly sync\",\n        \"day\": \"Monday\",\n        \"start_time\": \"2023-01-01T00:00:0"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event update\n    url = \"https://example.com/events/1\"\n    \n    # Define the query parameters for the event update\n    params = {\n        \"day\": \"Monday\",\n        \"title\": \"Weekly sync\"\n    }\n    \n    # Define the JSON body for the event update\n    json = {\n        \"title\": \"Weekly sync\",\n        \"day\": \"Monday\",\n        \"start_time\": \"2023-01-01T00:00:00Z\",\n        \"duration_minutes\": 10\n    }\n    \n    # Send a PUT request to update the event\n    response = client.put(url, params=params, json=json)\n    \n    # Return the response\n    return response.json()\n```"
   },
   {
     "task": "calendar-05",
     "level": "b",
     "input_tokens": 434,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the event to be moved\n    event_id = 2\n    \n    # Define the new day for the event\n    new_day = \"2026-03-10\"\n    \n    # Construct the URL for the PUT request to move the event\n    url = f\"/events/{event_id}/attendees/{email}\"\n    \n    # Define the JSON payload for the PUT request\n    payload = {\n        \"email\": email,\n        \"role\": \"attendee\",\n        \"start_time\":"
+    "reached_limit": false,
+    "outcome": "wrong logic",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the event to be moved\n    event_id = 2\n    \n    # Define the new day for the event\n    new_day = \"2026-03-10\"\n    \n    # Construct the URL for the PUT request to move the event\n    url = f\"/events/{event_id}/attendees/{email}\"\n    \n    # Define the JSON payload for the PUT request\n    payload = {\n        \"email\": email,\n        \"role\": \"attendee\",\n        \"start_time\": \"2026-03-10 14:00:00\",\n        \"duration_minutes\": 60\n    }\n    \n    # Send the PUT request to move the event\n    response = client.put(url, json=payload)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        print(\"Event moved successfully.\")\n    else:\n        print(f\"Failed to move event. Status code: {response.status_code}\")\n```"
   },
   {
     "task": "calendar-06",
     "level": "b",
     "input_tokens": 437,
     "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://example.com/events/3\"\n    \n    # Define the query parameters\n    params = {\n        \"day\": \"2023-04-15\",\n        \"title\": \"New Event\",\n        \"start_time\": \"11:15\",\n        \"duration_minutes\": 45\n    }\n    \n    # Define the body fields\n    json = {\n        \"title\": \"New Event\",\n        \"day\": \"2023-"
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://example.com/events/3\"\n    \n    # Define the query parameters\n    params = {\n        \"day\": \"2023-04-15\",\n        \"title\": \"New Event\",\n        \"start_time\": \"11:15\",\n        \"duration_minutes\": 45\n    }\n    \n    # Define the body fields\n    json = {\n        \"title\": \"New Event\",\n        \"day\": \"2023-04-15\",\n        \"start_time\": \"11:15\",\n        \"duration_minutes\": 45\n    }\n    \n    # Send a GET request to retrieve the event\n    response = client.get(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        event = response.json()\n        print(\"Event retrieved successfully:\", event)\n    else:\n        print(\"Failed to retrieve event:\", response.status_code)\n    \n    # Send a POST request to create a new event\n    response = client.post(url, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        print(\"Event created successfully:\", response.json())\n    else:\n        print(\"Failed to create event:\", response.status_code)\n    \n    # Send a PUT request to change the fields of an existing event\n    response = client.put(url, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        print(\"Event fields changed successfully:\", response.json())\n    else:\n        print(\"Failed to change event fields:\", response.status_code)\n    \n    # Send a DELETE request to delete an existing event\n    response = client.delete(url)\n    \n    # Check if the request was"
   },
   {
     "task": "calendar-07",
     "level": "b",
     "input_tokens": 427,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the POST request\n    url = \"https://example.com/events/1/attendees\"\n    \n    # Define the JSON payload for the POST request\n    payload = {\n        \"email\": \"dan@example.com\",\n        \"role\": \"participant\"\n    }\n    \n    # Send the POST request\n    response = client.post(url, json=payload)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the JSON response\n        return response.json"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the POST request\n    url = \"https://example.com/events/1/attendees\"\n    \n    # Define the JSON payload for the POST request\n    payload = {\n        \"email\": \"dan@example.com\",\n        \"role\": \"participant\"\n    }\n    \n    # Send the POST request\n    response = client.post(url, json=payload)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to add attendee: {response.status_code} - {response.text}\"\n```"
   },
   {
     "task": "calendar-08",
@@ -379,49 +387,49 @@
     "task": "calendar-09",
     "level": "b",
     "input_tokens": 426,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "parameter",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the event\n    path = \"/events/2\"\n    \n    # Define the query parameters\n    params = {\n        \"email\": \"ben@example.com\",\n        \"role\": \"attendee\"\n    }\n    \n    # Define the body fields\n    json = {\n        \"email\": \"ben@example.com\",\n        \"role\": \"attendee\"\n    }\n    \n    # Send a DELETE request to remove the attendee\n    response = client.delete(path, params=params, json=json)\n    \n    # Return the response"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the event\n    path = \"/events/2\"\n    \n    # Define the query parameters\n    params = {\n        \"email\": \"ben@example.com\",\n        \"role\": \"attendee\"\n    }\n    \n    # Define the body fields\n    json = {\n        \"email\": \"ben@example.com\",\n        \"role\": \"attendee\"\n    }\n    \n    # Send a DELETE request to remove the attendee\n    response = client.delete(path, params=params, json=json)\n    \n    # Return the response\n    return response.json()\n```"
   },
   {
     "task": "calendar-10",
     "level": "b",
     "input_tokens": 428,
-    "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event reminder endpoint\n    url = \"https://example.com/events/1/reminder\"\n    \n    # Define the query parameters for the reminder\n    params = {\n        \"minutes_before\": 15,\n        \"channel\": \"email\"\n    }\n    \n    # Define the JSON body for the reminder\n    json = {\n        \"title\": \"Reminder for Event 1\",\n        \"body\": \"This is a reminder for Event 1.\"\n    }\n    \n    # Send a POST request to set the"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event reminder endpoint\n    url = \"https://example.com/events/1/reminder\"\n    \n    # Define the query parameters for the reminder\n    params = {\n        \"minutes_before\": 15,\n        \"channel\": \"email\"\n    }\n    \n    # Define the JSON body for the reminder\n    json = {\n        \"title\": \"Reminder for Event 1\",\n        \"body\": \"This is a reminder for Event 1.\"\n    }\n    \n    # Send a POST request to set the reminder\n    response = client.post(url, params=params, json=json)\n    \n    # Return the JSON response from the server\n    return response.json()\n```"
   },
   {
     "task": "calendar-11",
     "level": "b",
     "input_tokens": 428,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event reminder endpoint\n    url = \"https://example.com/events/3/reminder\"\n    \n    # Define the query parameters for the reminder\n    params = {\n        \"minutes_before\": 60,\n        \"channel\": \"email\"\n    }\n    \n    # Define the JSON body for the reminder\n    json = {\n        \"email\": \"user@example.com\",\n        \"role\": \"admin\"\n    }\n    \n    # Send a POST request to set the reminder\n    response = requests.post(url,"
+    "reached_limit": false,
+    "outcome": "wrong logic",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event reminder endpoint\n    url = \"https://example.com/events/3/reminder\"\n    \n    # Define the query parameters for the reminder\n    params = {\n        \"minutes_before\": 60,\n        \"channel\": \"email\"\n    }\n    \n    # Define the JSON body for the reminder\n    json = {\n        \"email\": \"user@example.com\",\n        \"role\": \"admin\"\n    }\n    \n    # Send a POST request to set the reminder\n    response = requests.post(url, params=params, json=json)\n    \n    # Return the JSON response\n    return response.json()\n```"
   },
   {
     "task": "calendar-12",
     "level": "b",
     "input_tokens": 427,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the event to be deleted\n    path = \"/events/1\"\n    \n    # Define the query parameters for the event to be deleted\n    params = {\n        \"title\": \"Budget review\"\n    }\n    \n    # Define the body fields for the event to be deleted\n    json = {\n        \"title\": \"Budget review\",\n        \"day\": \"2023-04-15\",\n        \"start_time\": \"2023-04-15 14:"
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the event to be deleted\n    path = \"/events/1\"\n    \n    # Define the query parameters for the event to be deleted\n    params = {\n        \"title\": \"Budget review\"\n    }\n    \n    # Define the body fields for the event to be deleted\n    json = {\n        \"title\": \"Budget review\",\n        \"day\": \"2023-04-15\",\n        \"start_time\": \"2023-04-15 14:00:00\",\n        \"duration_minutes\": 120\n    }\n    \n    # Send a DELETE request to the specified path with the query and body\n    response = client.delete(path, params=params, json=json)\n    \n    # Return the response from the server\n    return response.json()\n```"
   },
   {
     "task": "calendar-13",
     "level": "b",
     "input_tokens": 456,
-    "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Lunch\" on 2026-03-07 at 12:00\n    params = {\n        \"title\": \"Lunch\",\n        \"day\": \"2026-03-07\",\n        \"start_time\": \"12:00\",\n        \"duration_minutes\": 30\n    }\n    response = client.post(\"/events\", json=params)\n    assert response.status_code == 201, \"Failed to create event\"\n\n   "
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Lunch\" on 2026-03-07 at 12:00\n    params = {\n        \"title\": \"Lunch\",\n        \"day\": \"2026-03-07\",\n        \"start_time\": \"12:00\",\n        \"duration_minutes\": 30\n    }\n    response = client.post(\"/events\", json=params)\n    assert response.status_code == 201, \"Failed to create event\"\n\n    # Add ana@example.com as an attendee of the new event\n    params = {\n        \"email\": \"ana@example.com\",\n        \"role\": \"attendee\"\n    }\n    response = client.post(f\"/events/{response.json()['id']}/attendees\", json=params)\n    assert response.status_code == 201, \"Failed to add attendee\"\n\n    return response.json()\n```"
   },
   {
     "task": "calendar-14",
     "level": "b",
     "input_tokens": 433,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get the current duration of event 2\n    response = client.get('/events/2')\n    current_duration = response.json().get('duration_minutes', 0)\n    \n    # Make the event 30 minutes longer\n    new_duration = current_duration + 30\n    \n    # Create a new event with the new duration\n    new_event = {\n        'title': 'Event 30 Minutes Longer',\n        'day': '2023-04-01',\n        'start_time': '2"
+    "reached_limit": false,
+    "outcome": "wrong logic",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get the current duration of event 2\n    response = client.get('/events/2')\n    current_duration = response.json().get('duration_minutes', 0)\n    \n    # Make the event 30 minutes longer\n    new_duration = current_duration + 30\n    \n    # Create a new event with the new duration\n    new_event = {\n        'title': 'Event 30 Minutes Longer',\n        'day': '2023-04-01',\n        'start_time': '2023-04-01 14:00:00',\n        'duration_minutes': new_duration\n    }\n    \n    # Create a POST request to create the new event\n    response = client.post('/events', json=new_event)\n    \n    # Return the response\n    return response.json()\n```"
   },
   {
     "task": "inventory-01",
@@ -451,9 +459,9 @@
     "task": "inventory-04",
     "level": "b",
     "input_tokens": 401,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Replace 'GLUE-01' with 'Strong wood glue'\n    url = 'https://example.com/items/Strong wood glue'\n    params = {'category': 'Wood', 'name': 'Strong wood glue', 'quantity': 100}\n    json = {'name': 'Strong wood glue', 'category': 'Wood', 'quantity': 100}\n    \n    # Send a GET request to retrieve the item\n    response = client.get(url, params=params)\n    print(response.json())\n    \n    #"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Replace 'GLUE-01' with 'Strong wood glue'\n    url = 'https://example.com/items/Strong wood glue'\n    params = {'category': 'Wood', 'name': 'Strong wood glue', 'quantity': 100}\n    json = {'name': 'Strong wood glue', 'category': 'Wood', 'quantity': 100}\n    \n    # Send a GET request to retrieve the item\n    response = client.get(url, params=params)\n    print(response.json())\n    \n    # Send a POST request to create the item\n    response = client.post(url, json=json)\n    print(response.json())\n    \n    # Send a PUT request to change fields of the item\n    response = client.put(url, json=json)\n    print(response.json())\n    \n    # Send a PATCH request to change fields of the item\n    response = client.patch(url, json=json)\n    print(response.json())\n    \n    # Send a DELETE request to delete the item\n    response = client.delete(url)\n    print(response.json())\n    \n    # Send a POST request to record a stock change of the item\n    response = client.post(url, json=json)\n    print(response.json())\n    \n    # Send a POST request to reserve units of an item for a customer\n    response = client.post(url, json=json)\n    print(response.json())\n    \n    # Send a DELETE request to cancel a reservation\n    response = client.delete(url)\n    print(response.json())\n```"
   },
   {
     "task": "inventory-05",
@@ -468,16 +476,16 @@
     "level": "b",
     "input_tokens": 404,
     "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the item\n    path = \"/items/GLUE-01\"\n    \n    # Define the query parameters\n    params = {\n        \"category\": \"electronics\",\n        \"name\": \"GLUE-01\",\n        \"quantity\": 30\n    }\n    \n    # Define the body fields\n    json = {\n        \"name\": \"GLUE-01\",\n        \"category\": \"electronics\",\n        \"quantity\": 30\n    }\n    \n    # Send a GET request to retrieve the"
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the item\n    path = \"/items/GLUE-01\"\n    \n    # Define the query parameters\n    params = {\n        \"category\": \"electronics\",\n        \"name\": \"GLUE-01\",\n        \"quantity\": 30\n    }\n    \n    # Define the body fields\n    json = {\n        \"name\": \"GLUE-01\",\n        \"category\": \"electronics\",\n        \"quantity\": 30\n    }\n    \n    # Send a GET request to retrieve the item\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        item = response.json()\n        print(f\"Item GLUE-01 received: {item}\")\n    else:\n        print(f\"Failed to retrieve item GLUE-01. Status code: {response.status_code}\")\n    \n    # Send a POST request to create the item\n    response = client.post(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        print(\"Item GLUE-01 created successfully.\")\n    else:\n        print(f\"Failed to create item GLUE-01. Status code: {response.status_code}\")\n    \n    # Send a PUT request to change the item's name\n    response = client.put(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        print(\"Item GLUE-01 name changed successfully.\")\n    else:\n        print(f\"Failed to change item GLUE-01 name. Status code: {response.status_code}\")\n    \n    # Send a PATCH request to change the item's reorder level\n    response = client.patch(path, json=json)\n    \n    # Check if"
   },
   {
     "task": "inventory-07",
     "level": "b",
     "input_tokens": 407,
-    "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the item\n    path = \"/items/SAW-03\"\n    \n    # Define the query parameters\n    params = {\n        \"category\": \"electronics\",\n        \"name\": \"Saw-03\",\n        \"quantity\": 2\n    }\n    \n    # Define the body fields\n    json = {\n        \"name\": \"Saw-03\",\n        \"category\": \"electronics\",\n        \"quantity\": 2,\n        \"reorder_level\": 1\n    }\n    \n    #"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the item\n    path = \"/items/SAW-03\"\n    \n    # Define the query parameters\n    params = {\n        \"category\": \"electronics\",\n        \"name\": \"Saw-03\",\n        \"quantity\": 2\n    }\n    \n    # Define the body fields\n    json = {\n        \"name\": \"Saw-03\",\n        \"category\": \"electronics\",\n        \"quantity\": 2,\n        \"reorder_level\": 1\n    }\n    \n    # Send a POST request to create the item\n    response = client.post(path, json=json, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        print(\"Item created successfully.\")\n    else:\n        print(f\"Failed to create item. Status code: {response.status_code}\")\n    \n    # Send a PATCH request to adjust the quantity of the item\n    response = client.patch(path, json=json, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        print(\"Item quantity adjusted successfully.\")\n    else:\n        print(f\"Failed to adjust item quantity. Status code: {response.status_code}\")\n    \n    # Send a DELETE request to delete the item\n    response = client.delete(path)\n    \n    # Check if the request was successful\n    if response.status_code == 204:\n        print(\"Item deleted successfully.\")\n    else:\n        print(f\"Failed to delete item. Status code: {response.status_code}\")\n```"
   },
   {
     "task": "inventory-08",
@@ -492,7 +500,7 @@
     "level": "b",
     "input_tokens": 392,
     "reached_limit": false,
-    "outcome": "syntax",
+    "outcome": "no function",
     "answer": "```python\nimport requests\n\ndef cancel_reservation(client, reservation_id):\n    url = f\"/reservations/{reservation_id}\"\n    response = client.delete(url)\n    return response.json()\n```"
   },
   {
@@ -500,32 +508,32 @@
     "level": "b",
     "input_tokens": 402,
     "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the item\n    path = \"/items/SAW-03\"\n    \n    # Define the query parameters\n    params = {\n        \"category\": \"hand tools\"\n    }\n    \n    # Define the body fields\n    json = {\n        \"sku\": \"SAW-03\",\n        \"name\": \"Saw\",\n        \"category\": \"hand tools\",\n        \"quantity\": 10,\n        \"reorder_level\": 5\n    }\n    \n    # Send a GET request to list items"
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the item\n    path = \"/items/SAW-03\"\n    \n    # Define the query parameters\n    params = {\n        \"category\": \"hand tools\"\n    }\n    \n    # Define the body fields\n    json = {\n        \"sku\": \"SAW-03\",\n        \"name\": \"Saw\",\n        \"category\": \"hand tools\",\n        \"quantity\": 10,\n        \"reorder_level\": 5\n    }\n    \n    # Send a GET request to list items\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        items = response.json()\n        print(\"Items found:\", items)\n    else:\n        print(\"Failed to retrieve items:\", response.status_code)\n    \n    # Send a POST request to create an item\n    response = client.post(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        print(\"Item created successfully:\", response.json())\n    else:\n        print(\"Failed to create item:\", response.status_code)\n    \n    # Send a PUT request to change fields of an item\n    response = client.put(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        print(\"Item fields changed successfully:\", response.json())\n    else:\n        print(\"Failed to change item fields:\", response.status_code)\n    \n    # Send a PATCH request to change fields of an item\n    response = client.patch(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        print(\"Item fields changed successfully:\", response.json())\n    else:\n        print(\"Failed to change item fields:\", response.status_code)\n"
   },
   {
     "task": "inventory-11",
     "level": "b",
     "input_tokens": 409,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the GET request to list items in the category \"adhesives\"\n    url = \"http://example.com/items\"\n    params = {\"category\": \"adhesives\"}\n    \n    # Send a GET request to the server\n    response = client.get(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        items = response.json()\n        \n        # Find the item with the category \"adhesives\"\n"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the GET request to list items in the category \"adhesives\"\n    url = \"http://example.com/items\"\n    params = {\"category\": \"adhesives\"}\n    \n    # Send a GET request to the server\n    response = client.get(url, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        items = response.json()\n        \n        # Find the item with the category \"adhesives\"\n        for item in items:\n            if item[\"category\"] == \"adhesives\":\n                # Set the reorder level to 30\n                item[\"reorder_level\"] = 30\n                break\n        \n        # Return the updated item\n        return item\n    else:\n        # Return an error message if the request failed\n        return {\"error\": \"Failed to retrieve items\"}\n\n# Example usage\nclient = requests.Session()\nresult = solve(client)\nprint(result)\n```"
   },
   {
     "task": "inventory-12",
     "level": "b",
     "input_tokens": 412,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path and query parameters\n    path = \"/items/SAW-03\"\n    params = {\n        \"quantity\": 10\n    }\n    \n    # Send a GET request to retrieve the item's quantity\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        item = response.json()\n        print(f\"Item SAW-03 has a quantity of {item['quantity"
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path and query parameters\n    path = \"/items/SAW-03\"\n    params = {\n        \"quantity\": 10\n    }\n    \n    # Send a GET request to retrieve the item's quantity\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        item = response.json()\n        print(f\"Item SAW-03 has a quantity of {item['quantity']}.\")\n    else:\n        print(f\"Failed to retrieve item SAW-03. Status code: {response.status_code}\")\n```"
   },
   {
     "task": "inventory-13",
     "level": "b",
     "input_tokens": 422,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "parameter",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an item\n    response = client.post('/items', json={'sku': 'DRILL-01', 'name': 'Drill bit', 'category': 'tools', 'quantity': 25, 'reorder_level': 1})\n    print(response.json())\n\n    # Record a stock change\n    response = client.post('/items/DRILL-01/adjustments', json={'delta': 25, 'reason': 'Received 25 units'})\n    print(response.json())\n```\n\nThis function"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an item\n    response = client.post('/items', json={'sku': 'DRILL-01', 'name': 'Drill bit', 'category': 'tools', 'quantity': 25, 'reorder_level': 1})\n    print(response.json())\n\n    # Record a stock change\n    response = client.post('/items/DRILL-01/adjustments', json={'delta': 25, 'reason': 'Received 25 units'})\n    print(response.json())\n```\n\nThis function sends two requests to the `/items` endpoint:\n1. It creates an item named \"Drill bit\" in the category \"tools\" without stock.\n2. It records that 25 units of it were received."
   },
   {
     "task": "shipping-01",
@@ -564,8 +572,8 @@
     "level": "b",
     "input_tokens": 425,
     "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/1\"\n    \n    # Define the query parameters\n    params = {\n        \"status\": \"delivered\",\n        \"recipient\": \"Hafenstrasse 14, Hamburg\"\n    }\n    \n    # Define the body fields\n    json = {\n        \"recipient\": \"Hafenstrasse 14, Hamburg\",\n        \"address\": \"Hafenstrasse 14, Hamburg\",\n        \"weight_grams\": 100,\n        \""
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/1\"\n    \n    # Define the query parameters\n    params = {\n        \"status\": \"delivered\",\n        \"recipient\": \"Hafenstrasse 14, Hamburg\"\n    }\n    \n    # Define the body fields\n    json = {\n        \"recipient\": \"Hafenstrasse 14, Hamburg\",\n        \"address\": \"Hafenstrasse 14, Hamburg\",\n        \"weight_grams\": 100,\n        \"service\": \"express\"\n    }\n    \n    # Send a GET request to retrieve the shipment\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        shipment = response.json()\n        print(\"Shipment retrieved successfully:\", shipment)\n    else:\n        print(\"Failed to retrieve shipment:\", response.status_code)\n    \n    # Send a POST request to create a new shipment\n    response = client.post(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Decode the JSON response\n        shipment = response.json()\n        print(\"Shipment created successfully:\", shipment)\n    else:\n        print(\"Failed to create shipment:\", response.status_code)\n    \n    # Send a PUT request to change the recipient of a shipment\n    response = client.put(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        shipment = response.json()\n        print(\"Shipment updated successfully:\", shipment)\n    else:\n        print(\"Failed to update shipment:\", response.status_code)\n    \n    # Send a PATCH request to change the address of a shipment\n    response = client.patch(path, json=json)\n    \n"
   },
   {
     "task": "shipping-06",
@@ -587,33 +595,33 @@
     "task": "shipping-08",
     "level": "b",
     "input_tokens": 418,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment\n    url = \"https://example.com/shipments/3\"\n    \n    # Define the query parameters\n    params = {\n        \"status\": \"insured\",\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 250,\n        \"service\": \"express\"\n    }\n    \n    # Define the body parameters\n    json = {\n        \"recipient\": \"Jane Smith\",\n        \"address\": \"456"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment\n    url = \"https://example.com/shipments/3\"\n    \n    # Define the query parameters\n    params = {\n        \"status\": \"insured\",\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 250,\n        \"service\": \"express\"\n    }\n    \n    # Define the body parameters\n    json = {\n        \"recipient\": \"Jane Smith\",\n        \"address\": \"456 Elm St\",\n        \"weight_grams\": 300,\n        \"service\": \"standard\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(url, params=params, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message\n        return f\"Failed to create shipment: {response.status_code}\"\n\n# Example usage\nresult = solve(client)\nprint(result)\n```"
   },
   {
     "task": "shipping-09",
     "level": "b",
     "input_tokens": 419,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment\n    url = \"https://example.com/shipments/2\"\n    \n    # Define the query parameters\n    params = {\n        \"status\": \"insured\",\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 1000,\n        \"service\": \"express\"\n    }\n    \n    # Define the body parameters\n    json = {\n        \"recipient\": \"Jane Smith\",\n        \"address\": \"45"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the shipment\n    url = \"https://example.com/shipments/2\"\n    \n    # Define the query parameters\n    params = {\n        \"status\": \"insured\",\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 1000,\n        \"service\": \"express\"\n    }\n    \n    # Define the body parameters\n    json = {\n        \"recipient\": \"Jane Smith\",\n        \"address\": \"456 Elm St\",\n        \"weight_grams\": 1500,\n        \"service\": \"express\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(url, params=params, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to create shipment: {response.status_code} - {response.text}\"\n```"
   },
   {
     "task": "shipping-10",
     "level": "b",
     "input_tokens": 419,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/2\"\n    \n    # Define the request parameters\n    params = {\n        \"status\": \"completed\",\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 100,\n        \"service\": \"express\"\n    }\n    \n    # Define the request body\n    json = {\n        \"recipient\": \"Jane Smith\",\n        \"address\": \"456 Elm St\",\n        \"weight"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/2\"\n    \n    # Define the request parameters\n    params = {\n        \"status\": \"completed\",\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 100,\n        \"service\": \"express\"\n    }\n    \n    # Define the request body\n    json = {\n        \"recipient\": \"Jane Smith\",\n        \"address\": \"456 Elm St\",\n        \"weight_grams\": 150,\n        \"service\": \"standard\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(path, json=json, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to create shipment: {response.status_code}\"\n\n# Example usage\nclient = requests.Session()\nresult = solve(client)\nprint(result)\n```"
   },
   {
     "task": "shipping-11",
     "level": "b",
     "input_tokens": 421,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment to cancel\n    path = \"/shipments/1\"\n    \n    # Define the query parameters for the shipment to cancel\n    params = {\n        \"status\": \"cancelled\",\n        \"recipient\": \"Ines Costa\"\n    }\n    \n    # Define the body for the shipment to cancel\n    body = {\n        \"pickup_date\": \"2023-04-15\",\n        \"time_window\": \"2023-04-15 14:00"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment to cancel\n    path = \"/shipments/1\"\n    \n    # Define the query parameters for the shipment to cancel\n    params = {\n        \"status\": \"cancelled\",\n        \"recipient\": \"Ines Costa\"\n    }\n    \n    # Define the body for the shipment to cancel\n    body = {\n        \"pickup_date\": \"2023-04-15\",\n        \"time_window\": \"2023-04-15 14:00:00\"\n    }\n    \n    # Send a POST request to cancel the shipment\n    response = client.post(path, json=body, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        return response.json()\n    else:\n        return None\n```"
   },
   {
     "task": "shipping-12",
@@ -622,6 +630,14 @@
     "reached_limit": false,
     "outcome": "wrong logic",
     "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create a shipment to the recipient \"Tom Berg\" at the address \"Kirchweg 5, Graz\" with a weight of 450 grams\n    params = {\n        \"recipient\": \"Tom Berg\",\n        \"address\": \"Kirchweg 5, Graz\",\n        \"weight_grams\": 450\n    }\n    response = client.post(\"/shipments\", json=params)\n    return response.json()\n\n# Example usage\nresult = solve(client)\nprint(result)\n```"
+  },
+  {
+    "task": "shipping-13",
+    "level": "b",
+    "input_tokens": 431,
+    "reached_limit": false,
+    "outcome": "correct",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Read shipment 2\n    response = client.get('/shipments/2')\n    shipment = response.json()\n    \n    # Create a standard shipment\n    body = {\n        'recipient': shipment['recipient'],\n        'address': shipment['address'],\n        'weight_grams': 100,\n        'service': 'standard'\n    }\n    response = client.post('/shipments', json=body)\n    shipment = response.json()\n    \n    return shipment\n```"
   },
   {
     "task": "calendar-01",
@@ -659,17 +675,17 @@
     "task": "calendar-05",
     "level": "c",
     "input_tokens": 1228,
-    "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get all events on day 2026-03-10\n    response = client.get('/events', params={'day': '2026-03-10'})\n    events = response.json()\n\n    # Find event 2\n    event_to_move = next((event for event in events if event['id'] == 2), None)\n\n    if event_to_move:\n        # Update event 2 to move to day 2026-03-10\n        updated_event"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get all events on day 2026-03-10\n    response = client.get('/events', params={'day': '2026-03-10'})\n    events = response.json()\n\n    # Find event 2\n    event_to_move = next((event for event in events if event['id'] == 2), None)\n\n    if event_to_move:\n        # Update event 2 to move to day 2026-03-10\n        updated_event = {\n            'id': event_to_move['id'],\n            'title': event_to_move['title'],\n            'day': '2026-03-10',\n            'start_time': event_to_move['start_time'],\n            'duration_minutes': event_to_move['duration_minutes'],\n            'attendees': event_to_move['attendees'],\n            'reminder': event_to_move['reminder']\n        }\n        response = client.put('/events/2', json=updated_event)\n        print(\"Event 2 moved to day 2026-03-10 successfully.\")\n    else:\n        print(\"Event 2 not found.\")\n```"
   },
   {
     "task": "calendar-06",
     "level": "c",
     "input_tokens": 1231,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://api.example.com/events/3\"\n    \n    # Define the new event details\n    new_event = {\n        \"title\": \"Meeting with John\",\n        \"day\": \"2023-04-15\",\n        \"start_time\": \"11:15\",\n        \"duration_minutes\": 45\n    }\n    \n    # Send a POST request to create the new event\n    response = client.post(url, json=new_event)\n    \n   "
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://api.example.com/events/3\"\n    \n    # Define the new event details\n    new_event = {\n        \"title\": \"Meeting with John\",\n        \"day\": \"2023-04-15\",\n        \"start_time\": \"11:15\",\n        \"duration_minutes\": 45\n    }\n    \n    # Send a POST request to create the new event\n    response = client.post(url, json=new_event)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the new event details\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return {\"error\": \"Failed to create event\"}\n```"
   },
   {
     "task": "calendar-07",
@@ -699,9 +715,9 @@
     "task": "calendar-10",
     "level": "c",
     "input_tokens": 1222,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://example.com/events/1\"\n    \n    # Define the request body for setting the reminder\n    body = {\n        \"minutes_before\": 15,\n        \"channel\": \"popup\"\n    }\n    \n    # Send a POST request to set the reminder\n    response = client.post(url, json=body)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the decoded JSON response\n        return response"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the URL for the event\n    url = \"https://example.com/events/1\"\n    \n    # Define the request body for setting the reminder\n    body = {\n        \"minutes_before\": 15,\n        \"channel\": \"popup\"\n    }\n    \n    # Send a POST request to set the reminder\n    response = client.post(url, json=body)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the decoded JSON response\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to set reminder: {response.status_code}\"\n```"
   },
   {
     "task": "calendar-11",
@@ -723,17 +739,17 @@
     "task": "calendar-13",
     "level": "c",
     "input_tokens": 1250,
-    "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Lunch\" on 2026-03-07 at 12:00\n    response = client.post(\"/events\", json={\"title\": \"Lunch\", \"day\": \"2026-03-07\", \"start_time\": \"12:00\", \"duration_minutes\": 60})\n    assert response.status_code == 201, \"Failed to create event\"\n\n    # Add ana@example.com as an attendee of the new event"
+    "reached_limit": false,
+    "outcome": "correct",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create an event titled \"Lunch\" on 2026-03-07 at 12:00\n    response = client.post(\"/events\", json={\"title\": \"Lunch\", \"day\": \"2026-03-07\", \"start_time\": \"12:00\", \"duration_minutes\": 60})\n    assert response.status_code == 201, \"Failed to create event\"\n\n    # Add ana@example.com as an attendee of the new event\n    response = client.post(f\"/events/{response.json()['id']}/attendees\", json={\"email\": \"ana@example.com\", \"role\": \"required\"})\n    assert response.status_code == 200, \"Failed to add attendee\"\n\n    return response.json()\n```"
   },
   {
     "task": "calendar-14",
     "level": "c",
     "input_tokens": 1227,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get the current duration of event 2\n    response = client.get('/events/2')\n    current_duration = response.json().get('duration_minutes', 0)\n    \n    # Make the event 30 minutes longer\n    new_duration = current_duration + 30\n    \n    # Create a new event with the updated duration\n    new_event = {\n        'id': 3,\n        'title': 'Event 3',\n        'day': '2023-10-01',\n        'start"
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get the current duration of event 2\n    response = client.get('/events/2')\n    current_duration = response.json().get('duration_minutes', 0)\n    \n    # Make the event 30 minutes longer\n    new_duration = current_duration + 30\n    \n    # Create a new event with the updated duration\n    new_event = {\n        'id': 3,\n        'title': 'Event 3',\n        'day': '2023-10-01',\n        'start_time': '14:00',\n        'duration_minutes': new_duration,\n        'attendees': {},\n        'reminder': {\n            'minutes_before': 0,\n            'channel': 'email'\n        }\n    }\n    \n    # Create the new event\n    response = client.post('/events', json=new_event)\n    \n    # Return the new event\n    return response.json()\n```"
   },
   {
     "task": "inventory-01",
@@ -763,7 +779,7 @@
     "task": "inventory-04",
     "level": "c",
     "input_tokens": 1204,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
     "answer": "```python\nimport requests\n\ndef solve(client):\n    # Replace 'GLUE-01' with 'Strong wood glue'\n    url = 'https://api.example.com/items/Strong wood glue'\n    params = {'category': 'Wood', 'name': 'Strong wood glue'}\n    json = {'sku': 'GLUE-01', 'name': 'Strong wood glue', 'category': 'Wood', 'quantity': 10, 'reorder_level': 5}\n    \n    response = client.get(url, params=params, json=json)\n    return response.json()\n```"
   },
@@ -779,25 +795,25 @@
     "task": "inventory-06",
     "level": "c",
     "input_tokens": 1207,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/items/GLUE-01/adjustments\"\n    \n    # Define the request body\n    json = {\n        \"delta\": 30,\n        \"reason\": \"received\"\n    }\n    \n    # Send the POST request\n    response = client.post(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message\n"
+    "reached_limit": false,
+    "outcome": "correct",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/items/GLUE-01/adjustments\"\n    \n    # Define the request body\n    json = {\n        \"delta\": 30,\n        \"reason\": \"received\"\n    }\n    \n    # Send the POST request\n    response = client.post(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message\n        return {\"error\": \"Failed to record adjustment\", \"status_code\": response.status_code}\n```"
   },
   {
     "task": "inventory-07",
     "level": "c",
     "input_tokens": 1210,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/items/SAW-03/adjustments\"\n    \n    # Define the request body\n    json = {\n        \"delta\": -2,\n        \"reason\": \"damaged\"\n    }\n    \n    # Send the POST request\n    response = client.post(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message\n"
+    "reached_limit": false,
+    "outcome": "correct",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/items/SAW-03/adjustments\"\n    \n    # Define the request body\n    json = {\n        \"delta\": -2,\n        \"reason\": \"damaged\"\n    }\n    \n    # Send the POST request\n    response = client.post(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message\n        return {\"error\": \"Failed to adjust stock\"}\n\n# Example usage\n# client = requests.Session()\n# result = solve(client)\n# print(result)\n```"
   },
   {
     "task": "inventory-08",
     "level": "c",
     "input_tokens": 1210,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/reservations\"\n    \n    # Define the request body\n    body = {\n        \"sku\": \"BOLT-10\",\n        \"quantity\": 50,\n        \"customer\": \"Novak\"\n    }\n    \n    # Send the POST request\n    response = client.post(path, json=body)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the response body\n        return response.json()\n    else:\n       "
+    "reached_limit": false,
+    "outcome": "correct",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/reservations\"\n    \n    # Define the request body\n    body = {\n        \"sku\": \"BOLT-10\",\n        \"quantity\": 50,\n        \"customer\": \"Novak\"\n    }\n    \n    # Send the POST request\n    response = client.post(path, json=body)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the response body\n        return response.json()\n    else:\n        # Return an error message\n        return {\"error\": \"Failed to create reservation\"}\n```"
   },
   {
     "task": "inventory-09",
@@ -812,32 +828,32 @@
     "level": "c",
     "input_tokens": 1205,
     "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/items/SAW-03\"\n    \n    # Define the parameters\n    params = {\n        \"category\": \"hand tools\"\n    }\n    \n    # Define the JSON body\n    json = {\n        \"sku\": \"SAW-03\",\n        \"name\": \"Saw\",\n        \"category\": \"hand tools\",\n        \"quantity\": 10,\n        \"reorder_level\": 5\n    }\n    \n    # Send a GET request to list items\n    response ="
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/items/SAW-03\"\n    \n    # Define the parameters\n    params = {\n        \"category\": \"hand tools\"\n    }\n    \n    # Define the JSON body\n    json = {\n        \"sku\": \"SAW-03\",\n        \"name\": \"Saw\",\n        \"category\": \"hand tools\",\n        \"quantity\": 10,\n        \"reorder_level\": 5\n    }\n    \n    # Send a GET request to list items\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        item = response.json()\n        print(f\"Item SAW-03 is now in the category 'hand tools': {item}\")\n    else:\n        print(f\"Failed to list items. Status code: {response.status_code}\")\n    \n    # Send a POST request to create an item\n    response = client.post(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Decode the JSON response\n        item = response.json()\n        print(f\"Item SAW-03 has been created with SKU: {item['sku']}\")\n    else:\n        print(f\"Failed to create item. Status code: {response.status_code}\")\n    \n    # Send a PUT request to update an item\n    response = client.put(path, json=json)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        item = response.json()\n        print(f\"Item SAW-03 has been updated with SKU: {item['sku']}\")\n    else:\n        print(f\"Failed to update item. Status code: {response.status_code}\")\n    \n"
   },
   {
     "task": "inventory-11",
     "level": "c",
     "input_tokens": 1212,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get all items in the category \"adhesives\"\n    response = client.get(\"/items\", params={\"category\": \"adhesives\"})\n    items = response.json()\n    \n    # Find the item with the specified SKU\n    for item in items:\n        if item[\"sku\"] == \"12345\":\n            # Set the reorder level to 30\n            response = client.put(f\"/items/{item['sku']}\", json={\"reorder_level\": 30})\n            return response.json()\n    \n    #"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get all items in the category \"adhesives\"\n    response = client.get(\"/items\", params={\"category\": \"adhesives\"})\n    items = response.json()\n    \n    # Find the item with the specified SKU\n    for item in items:\n        if item[\"sku\"] == \"12345\":\n            # Set the reorder level to 30\n            response = client.put(f\"/items/{item['sku']}\", json={\"reorder_level\": 30})\n            return response.json()\n    \n    # If no item is found, return an error message\n    return {\"error\": \"Item not found in the category 'adhesives'\"}\n```"
   },
   {
     "task": "inventory-12",
     "level": "c",
     "input_tokens": 1215,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "parameter",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/items/SAW-03/adjustments\"\n    \n    # Define the parameters\n    params = {\n        \"sku\": \"SAW-03\",\n        \"quantity\": 10\n    }\n    \n    # Define the body\n    json = {\n        \"delta\": 10,\n        \"reason\": \"Reserve for Fischer\"\n    }\n    \n    # Send the POST request\n    response = client.post(path, json=json, params=params)\n    \n    # Check if the"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/items/SAW-03/adjustments\"\n    \n    # Define the parameters\n    params = {\n        \"sku\": \"SAW-03\",\n        \"quantity\": 10\n    }\n    \n    # Define the body\n    json = {\n        \"delta\": 10,\n        \"reason\": \"Reserve for Fischer\"\n    }\n    \n    # Send the POST request\n    response = client.post(path, json=json, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the JSON response\n        return response.json()\n    else:\n        # Return an error message\n        return {\"error\": \"Failed to reserve item\"}\n\n# Example usage\n# client = requests.Session()\n# result = solve(client)\n# print(result)\n```"
   },
   {
     "task": "inventory-13",
     "level": "c",
     "input_tokens": 1225,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create the item\n    response = client.post(\"/items\", json={\"sku\": \"DRILL-01\", \"name\": \"Drill bit\", \"category\": \"tools\", \"quantity\": 25})\n    assert response.status_code == 201, \"Failed to create item\"\n    \n    # Record a stock change\n    response = client.post(\"/items/adjustments\", json={\"sku\": \"DRILL-01\", \"delta\": 25, \"reason\": \"received\"})\n    assert response.status"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create the item\n    response = client.post(\"/items\", json={\"sku\": \"DRILL-01\", \"name\": \"Drill bit\", \"category\": \"tools\", \"quantity\": 25})\n    assert response.status_code == 201, \"Failed to create item\"\n    \n    # Record a stock change\n    response = client.post(\"/items/adjustments\", json={\"sku\": \"DRILL-01\", \"delta\": 25, \"reason\": \"received\"})\n    assert response.status_code == 200, \"Failed to record stock change\"\n    \n    return response.json()\n```"
   },
   {
     "task": "shipping-01",
@@ -867,25 +883,25 @@
     "task": "shipping-04",
     "level": "c",
     "input_tokens": 1272,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "parameter",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Replace 'your_api_key' with your actual API key\n    api_key = 'your_api_key'\n    \n    # Define the path for the shipment\n    path = '/shipments/3'\n    \n    # Define the payload with the new recipient\n    payload = {\n        'recipient': 'Rui Costa'\n    }\n    \n    # Send a POST request to update the shipment\n    response = client.post(path, json=payload, headers={'Authorization': f'Bearer {api_key}'})\n    \n    # Check if the request"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Replace 'your_api_key' with your actual API key\n    api_key = 'your_api_key'\n    \n    # Define the path for the shipment\n    path = '/shipments/3'\n    \n    # Define the payload with the new recipient\n    payload = {\n        'recipient': 'Rui Costa'\n    }\n    \n    # Send a POST request to update the shipment\n    response = client.post(path, json=payload, headers={'Authorization': f'Bearer {api_key}'})\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Return the updated shipment\n        return response.json()\n    else:\n        # Return an error message if the request failed\n        return f\"Failed to update shipment: {response.status_code}\"\n\n# Example usage\n# client = requests.Session()\n# result = solve(client)\n# print(result)\n```"
   },
   {
     "task": "shipping-05",
     "level": "c",
     "input_tokens": 1278,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/1\"\n    \n    # Define the parameters for the shipment\n    params = {\n        \"recipient\": \"Hafenstrasse 14, Hamburg\",\n        \"address\": \"Hafenstrasse 14, Hamburg\",\n        \"weight_grams\": 1000,\n        \"service\": \"standard\"\n    }\n    \n    # Define the JSON body for the shipment\n    json = {\n        \"recipient\": \"Hafenstrasse 14"
+    "reached_limit": false,
+    "outcome": "parameter",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/1\"\n    \n    # Define the parameters for the shipment\n    params = {\n        \"recipient\": \"Hafenstrasse 14, Hamburg\",\n        \"address\": \"Hafenstrasse 14, Hamburg\",\n        \"weight_grams\": 1000,\n        \"service\": \"standard\"\n    }\n    \n    # Define the JSON body for the shipment\n    json = {\n        \"recipient\": \"Hafenstrasse 14, Hamburg\",\n        \"address\": \"Hafenstrasse 14, Hamburg\",\n        \"weight_grams\": 1000,\n        \"service\": \"standard\"\n    }\n    \n    # Send a GET request to list shipments\n    response = client.get(path, params=params)\n    \n    # Check if the request was successful\n    if response.status_code == 200:\n        # Decode the JSON response\n        shipment = response.json()\n        print(\"Shipment details:\", shipment)\n    else:\n        print(\"Failed to retrieve shipments. Status code:\", response.status_code)\n```"
   },
   {
     "task": "shipping-06",
     "level": "c",
     "input_tokens": 1282,
-    "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/shipments/1/pickup\"\n    \n    # Define the request parameters\n    params = {\n        \"pickup_date\": \"2026-04-02\",\n        \"time_window\": \"morning\"\n    }\n    \n    # Define the request body\n    json = {\n        \"pickup_date\": \"2026-04-02\",\n        \"time_window\": \"morning\"\n    }\n    \n    # Send the POST request\n    response = client"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path\n    path = \"/shipments/1/pickup\"\n    \n    # Define the request parameters\n    params = {\n        \"pickup_date\": \"2026-04-02\",\n        \"time_window\": \"morning\"\n    }\n    \n    # Define the request body\n    json = {\n        \"pickup_date\": \"2026-04-02\",\n        \"time_window\": \"morning\"\n    }\n    \n    # Send the POST request\n    response = client.post(path, json=json, params=params)\n    \n    # Return the response\n    return response.json()\n```"
   },
   {
     "task": "shipping-07",
@@ -899,17 +915,17 @@
     "task": "shipping-08",
     "level": "c",
     "input_tokens": 1271,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/3\"\n    \n    # Define the request body with the required fields\n    body = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 250,\n        \"service\": \"express\",\n        \"status\": \"in_transit\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(path, json=body)\n    \n    # Check if"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/3\"\n    \n    # Define the request body with the required fields\n    body = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 250,\n        \"service\": \"express\",\n        \"status\": \"in_transit\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(path, json=body)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Extract the shipment ID from the response\n        shipment_id = response.json().get(\"id\")\n        print(f\"Shipment 3 created with ID: {shipment_id}\")\n    else:\n        print(f\"Failed to create shipment. Status code: {response.status_code}\")\n```"
   },
   {
     "task": "shipping-09",
     "level": "c",
     "input_tokens": 1272,
-    "reached_limit": true,
+    "reached_limit": false,
     "outcome": "unknown endpoint",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/2\"\n    \n    # Define the request body for the shipment\n    body = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 1000,\n        \"service\": \"express\",\n        \"status\": \"in_transit\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(path, json=body)\n    \n    # Check if"
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Define the path for the shipment\n    path = \"/shipments/2\"\n    \n    # Define the request body for the shipment\n    body = {\n        \"recipient\": \"John Doe\",\n        \"address\": \"123 Main St\",\n        \"weight_grams\": 1000,\n        \"service\": \"express\",\n        \"status\": \"in_transit\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(path, json=body)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Extract the shipment ID from the response\n        shipment_id = response.json().get(\"id\")\n        print(f\"Shipment 2 created with ID: {shipment_id}\")\n    else:\n        print(f\"Failed to create shipment: {response.status_code}\")\n```"
   },
   {
     "task": "shipping-10",
@@ -923,16 +939,24 @@
     "task": "shipping-11",
     "level": "c",
     "input_tokens": 1274,
-    "reached_limit": true,
-    "outcome": "syntax",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get the shipment with recipient \"Ines Costa\"\n    response = client.get(\"/shipments/1\")\n    if response.status_code == 200:\n        shipment = response.json()\n        if shipment[\"recipient\"] == \"Ines Costa\":\n            # Cancel the shipment\n            response = client.patch(\"/shipments/1/cancel\")\n            if response.status_code == 200:\n                print(\"Shipment cancelled successfully.\")\n            else:\n                print(\"Failed to cancel shipment.\")\n        else:\n            print(\"Shipment does"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Get the shipment with recipient \"Ines Costa\"\n    response = client.get(\"/shipments/1\")\n    if response.status_code == 200:\n        shipment = response.json()\n        if shipment[\"recipient\"] == \"Ines Costa\":\n            # Cancel the shipment\n            response = client.patch(\"/shipments/1/cancel\")\n            if response.status_code == 200:\n                print(\"Shipment cancelled successfully.\")\n            else:\n                print(\"Failed to cancel shipment.\")\n        else:\n            print(\"Shipment does not belong to recipient 'Ines Costa'.\")\n    else:\n        print(\"Failed to retrieve shipment.\")\n```"
   },
   {
     "task": "shipping-12",
     "level": "c",
     "input_tokens": 1304,
-    "reached_limit": true,
-    "outcome": "wrong logic",
-    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create a shipment to the recipient \"Tom Berg\" at the address \"Kirchweg 5, Graz\" with a weight of 450 grams\n    shipment_data = {\n        \"recipient\": \"Tom Berg\",\n        \"address\": \"Kirchweg 5, Graz\",\n        \"weight_grams\": 450,\n        \"service\": \"standard\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(\"/shipments\", json=shipment_data)\n    \n    # Check"
+    "reached_limit": false,
+    "outcome": "unknown endpoint",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Create a shipment to the recipient \"Tom Berg\" at the address \"Kirchweg 5, Graz\" with a weight of 450 grams\n    shipment_data = {\n        \"recipient\": \"Tom Berg\",\n        \"address\": \"Kirchweg 5, Graz\",\n        \"weight_grams\": 450,\n        \"service\": \"standard\"\n    }\n    \n    # Send a POST request to create the shipment\n    response = client.post(\"/shipments\", json=shipment_data)\n    \n    # Check if the request was successful\n    if response.status_code == 201:\n        # Get the shipment ID from the response\n        shipment_id = response.json().get(\"id\")\n        \n        # Add a note to the shipment\n        note_data = {\n            \"text\": \"Call before delivery\"\n        }\n        \n        # Send a PUT request to add the note to the shipment\n        response = client.put(f\"/shipments/{shipment_id}/notes\", json=note_data)\n        \n        # Check if the request was successful\n        if response.status_code == 200:\n            print(\"Note added successfully.\")\n        else:\n            print(f\"Failed to add note: {response.status_code}\")\n    else:\n        print(f\"Failed to create shipment: {response.status_code}\")\n```"
+  },
+  {
+    "task": "shipping-13",
+    "level": "c",
+    "input_tokens": 1284,
+    "reached_limit": false,
+    "outcome": "correct",
+    "answer": "```python\nimport requests\n\ndef solve(client):\n    # Read shipment 2\n    response = client.get(\"/shipments/2\")\n    shipment_2 = response.json()\n\n    # Create a standard shipment\n    shipment_data = {\n        \"recipient\": shipment_2[\"recipient\"],\n        \"address\": shipment_2[\"address\"],\n        \"weight_grams\": 100,\n        \"service\": \"standard\"\n    }\n    response = client.post(\"/shipments\", json=shipment_data)\n    shipment_3 = response.json()\n\n    return shipment_3\n```"
   }
 ]

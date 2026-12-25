@@ -1,106 +1,106 @@
 {
   "seed": 0,
-  "tasks": 39,
+  "tasks": 40,
   "levels": {
     "a": {
-      "mean_input_tokens": 253.51282051282053,
+      "mean_input_tokens": 253.875,
       "outcomes": {
         "correct": 2,
-        "syntax": 14,
-        "unknown endpoint": 11,
-        "parameter": 7,
-        "wrong logic": 5
+        "no function": 2,
+        "unknown endpoint": 21,
+        "parameter": 12,
+        "wrong logic": 3
       },
-      "reached_limit": 23,
-      "cut_off": 23,
+      "reached_limit": 2,
+      "cut_off": 2,
       "cut_off_outcomes": {
         "correct": 0,
-        "syntax": 13,
-        "unknown endpoint": 5,
-        "parameter": 1,
-        "wrong logic": 4
+        "no function": 1,
+        "unknown endpoint": 1,
+        "parameter": 0,
+        "wrong logic": 0
       },
-      "share_correct": 0.05128205128205128,
+      "share_correct": 0.05,
       "interval": [
         0.0,
-        0.1282051282051282
+        0.125
       ]
     },
     "b": {
-      "mean_input_tokens": 422.2564102564103,
+      "mean_input_tokens": 422.475,
       "outcomes": {
-        "correct": 3,
-        "syntax": 14,
-        "unknown endpoint": 11,
-        "parameter": 4,
-        "wrong logic": 7
-      },
-      "reached_limit": 24,
-      "cut_off": 23,
-      "cut_off_outcomes": {
-        "correct": 0,
-        "syntax": 13,
-        "unknown endpoint": 3,
-        "parameter": 2,
+        "correct": 4,
+        "no function": 1,
+        "unknown endpoint": 19,
+        "parameter": 11,
         "wrong logic": 5
       },
-      "share_correct": 0.07692307692307693,
+      "reached_limit": 4,
+      "cut_off": 4,
+      "cut_off_outcomes": {
+        "correct": 0,
+        "no function": 0,
+        "unknown endpoint": 1,
+        "parameter": 3,
+        "wrong logic": 0
+      },
+      "share_correct": 0.1,
       "interval": [
-        0.0,
-        0.1794871794871795
+        0.025,
+        0.2
       ]
     },
     "c": {
-      "mean_input_tokens": 1237.4102564102564,
+      "mean_input_tokens": 1238.575,
       "outcomes": {
-        "correct": 10,
-        "syntax": 7,
-        "unknown endpoint": 13,
-        "parameter": 2,
-        "wrong logic": 7
+        "correct": 15,
+        "no function": 0,
+        "unknown endpoint": 17,
+        "parameter": 5,
+        "wrong logic": 3
       },
-      "reached_limit": 20,
-      "cut_off": 19,
+      "reached_limit": 1,
+      "cut_off": 1,
       "cut_off_outcomes": {
         "correct": 0,
-        "syntax": 7,
-        "unknown endpoint": 6,
-        "parameter": 2,
-        "wrong logic": 4
+        "no function": 0,
+        "unknown endpoint": 0,
+        "parameter": 1,
+        "wrong logic": 0
       },
-      "share_correct": 0.2564102564102564,
+      "share_correct": 0.375,
       "interval": [
-        0.1282051282051282,
-        0.38461538461538464
+        0.225,
+        0.525
       ]
     }
   },
   "paired": {
     "a to b": {
-      "gained": 2,
+      "gained": 3,
       "lost": 1,
-      "difference": 0.02564102564102564,
+      "difference": 0.05,
       "interval": [
-        -0.05128205128205128,
-        0.1282051282051282
+        -0.05,
+        0.15
       ]
     },
     "a to c": {
-      "gained": 8,
+      "gained": 13,
       "lost": 0,
-      "difference": 0.20512820512820512,
+      "difference": 0.325,
       "interval": [
-        0.07692307692307693,
-        0.3333333333333333
+        0.175,
+        0.475
       ]
     },
     "b to c": {
-      "gained": 8,
-      "lost": 1,
-      "difference": 0.1794871794871795,
+      "gained": 11,
+      "lost": 0,
+      "difference": 0.275,
       "interval": [
-        0.05128205128205128,
-        0.3333333333333333
+        0.15,
+        0.425
       ]
     }
   }
